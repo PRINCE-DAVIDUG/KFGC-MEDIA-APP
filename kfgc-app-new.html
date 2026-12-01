@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KFGC Media App</title>
+
+<meta name="theme-color" content="#081d36">
+<meta name="description" content="Kirinda Full Gospel Church Media App">
+
+<link rel="icon" href="favicon.ico">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="theme.js" defer></script>
+<style>
+
+/* =================================
+   KFGC MEDIA APP
+   MODERN APPLICATION DESIGN
+================================= */
+
+:root {
+    --navy: #081d36;
+    --navy2: #102d4d;
+    --gold: #d9a441;
+    --background: #f3f6fa;
+    --card: #ffffff;
+    --text: #172536;
+    --muted: #718096;
+    --border: #e4eaf0;
+}
+
+body.dark {
+    --background: #071525;
+    --card: #10263d;
+    --text: #f1f5f9;
+    --muted: #a8b6c8;
+    --border: #263e56;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: .3s;
+    padding-bottom: 85px;
+}
+
+/* HEADER */
+
+.app-header {
+    background: var(--navy);
+    color: white;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.brand h2 {
+    font-size: 16px;
+    color: white;
+}
+
+.brand small {
+    display: block;
+    color: #d9a441;
+    font-size: 10px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+}
+
+.header-actions button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+
+.app-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 18px 15px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* WELCOME */
+
+.welcome-card {
+    background: linear-gradient(135deg, #081d36, #16466d);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card h1 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.welcome-card p {
+    color: #dce8f5;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.welcome-card .gold-text {
+    color: #f4c46b;
+}
+
+.welcome-btn {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 11px 18px;
+    background: var(--gold);
+    color: #081d36;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 14px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+}
+
+.section-heading span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+/* QUICK ACCESS */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.quick-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 17px 7px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quick-card:active {
+    transform: scale(.96);
+}
+
+.quick-card i {
+    font-size: 23px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.quick-card h3 {
+    font-size: 12px;
+    color: var(--text);
+}
+
+/* VERSE CARD */
+
+.verse-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.verse-card i {
+    color: var(--gold);
+    font-size: 23px;
+}
+
+.verse-card p {
+    margin: 12px 0;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.verse-card strong {
+    color: var(--gold);
+}
+
+/* FEATURED CONTENT */
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.feature-info {
+    padding: 15px;
+}
+
+.feature-info h3 {
+    margin-bottom: 6px;
+}
+
+.feature-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.feature-info button {
+    margin-top: 12px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* PAGE PLACEHOLDER */
+
+.page-title {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.page-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.coming-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.coming-card i {
+    font-size: 38px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.coming-card p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 3px;
+    z-index: 1000;
+    box-shadow: 0 -4px 15px rgba(0,0,0,.15);
+}
+
+.nav-item {
+    color: #aab7c7;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    min-width: 55px;
+}
+
+.nav-item i {
+    font-size: 19px;
+}
+
+.nav-item.active {
+    color: var(--gold);
+}
+
+.nav-item.active i {
+    transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.app-footer {
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:700px) {
+    .quick-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+  .discover-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg, #fff);
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+}
+
+.discover-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 15px;
+    color: inherit;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.discover-card {
+    background: var(--card-bg, #fff);
+    padding: 20px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(128,128,128,.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.discover-card > i {
+    font-size: 27px;
+    color: #d9a441;
+    margin-bottom: 12px;
+}
+
+.discover-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.discover-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: .75;
+    min-height: 38px;
+}
+
+.discover-card button {
+    width: 100%;
+    border: none;
+    background: #08203a;
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+@media(max-width:350px) {
+    .discover-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    /* =========================
+   KFGC MODERN HOME PAGE
+========================= */
+
+.home-hero {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#071a32,#0d3b65);
+    color:white;
+    padding:35px 23px;
+    border-radius:22px;
+    margin-bottom:25px;
+    min-height:230px;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    max-width:85%;
+}
+
+.hero-label {
+    color:#e2b95e;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.home-hero h1 {
+    font-size:30px;
+    margin:20px 0 12px;
+    line-height:1.2;
+}
+
+.home-hero p {
+    font-size:14px;
+    color:#d6e0ec;
+    line-height:1.6;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.hero-buttons button {
+    background:#d9a441;
+    color:#08203a;
+    border:none;
+    padding:12px 16px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.hero-buttons .hero-outline {
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.hero-decoration {
+    position:absolute;
+    right:15px;
+    bottom:-15px;
+    font-size:120px;
+    color:rgba(255,255,255,.07);
+}
+
+
+/* LIVE TV */
+
+.live-home-card {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:#fff;
+    padding:17px;
+    border-radius:16px;
+    margin-bottom:28px;
+    box-shadow:0 4px 15px rgba(0,0,0,.06);
+    cursor:pointer;
+}
+
+.live-home-icon {
+    width:48px;
+    height:48px;
+    min-width:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#08203a;
+    color:#d9a441;
+    border-radius:14px;
+}
+
+.live-home-info {
+    flex:1;
+}
+
+.live-home-info span {
+    font-size:10px;
+    color:#d9a441;
+    font-weight:bold;
+}
+
+.live-home-info h3 {
+    font-size:15px;
+    color:#08203a;
+    margin:4px 0;
+}
+
+.live-home-info p {
+    font-size:11px;
+    color:#777;
+}
+
+.live-arrow {
+    color:#d9a441;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:27px 0 15px;
+}
+
+.section-heading h2 {
+    font-size:19px;
+}
+
+.section-heading p {
+    font-size:11px;
+    color:#888;
+    margin-top:5px;
+}
+
+.section-heading > span {
+    font-size:9px;
+    color:#d9a441;
+    font-weight:bold;
+    letter-spacing:.7px;
+}
+
+
+/* QUICK GRID */
+
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.quick-card {
+    background:#fff;
+    padding:17px 8px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.04);
+    cursor:pointer;
+    border:1px solid #eee;
+}
+
+.quick-card i {
+    font-size:23px;
+    color:#d9a441;
+    margin-bottom:11px;
+}
+
+.quick-card h3 {
+    font-size:12px;
+    color:#08203a;
+}
+
+.quick-card p {
+    font-size:9px;
+    color:#888;
+    margin-top:5px;
+}
+
+
+/* DAILY VERSE */
+
+.home-verse-card {
+    background:linear-gradient(135deg,#08203a,#10436d);
+    color:white;
+    padding:24px;
+    border-radius:19px;
+    position:relative;
+    overflow:hidden;
+}
+
+.verse-top {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#e0b65b;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.verse-quote {
+    color:#d9a441;
+    font-size:23px;
+    margin:24px 0 12px;
+}
+
+.home-verse-card p {
+    font-size:18px;
+    line-height:1.7;
+    font-weight:500;
+}
+
+.home-verse-card strong {
+    display:block;
+    margin-top:17px;
+    color:#e0b65b;
+    font-size:13px;
+}
+
+.home-verse-card button {
+    margin-top:20px;
+    padding:11px 16px;
+    border:none;
+    border-radius:8px;
+    background:#d9a441;
+    color:#08203a;
+    font-weight:bold;
+}
+
+
+/* FEATURE CARDS */
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.feature-card {
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.feature-card img {
+    width:100%;
+    height:125px;
+    object-fit:cover;
+}
+
+.feature-info {
+    padding:13px;
+}
+
+.feature-info h3 {
+    font-size:14px;
+    color:#08203a;
+}
+
+.feature-info p {
+    font-size:11px;
+    color:#777;
+    line-height:1.6;
+    margin:8px 0 12px;
+}
+
+.feature-info button {
+    background:#08203a;
+    color:white;
+    border:none;
+    border-radius:7px;
+    padding:9px 11px;
+    font-size:11px;
+}
+
+
+/* ABOUT CARD */
+
+.home-about-card {
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:18px;
+    padding:22px;
+    margin-top:25px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.home-about-card > div {
+    flex:1;
+}
+
+.home-about-card span {
+    color:#d9a441;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.home-about-card h2 {
+    font-size:19px;
+    color:#08203a;
+    margin:9px 0;
+}
+
+.home-about-card p {
+    font-size:12px;
+    color:#777;
+    line-height:1.6;
+}
+
+.home-about-card button {
+    margin-top:14px;
+    background:#08203a;
+    color:white;
+    border:none;
+    padding:11px 13px;
+    border-radius:8px;
+    font-size:11px;
+}
+
+.home-about-card > i {
+    font-size:45px;
+    color:#d9a441;
+}
+
+
+/* MOBILE */
+
+@media(max-width:400px) {
+
+    .quick-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .home-hero h1 {
+        font-size:25px;
+    }
+
+    .home-hero {
+        padding:28px 18px;
+    }
+
+    .feature-card img {
+        height:105px;
+    }
+
+}
+
+/* DARK THEME */
+
+body.dark .live-home-card,
+body.dark .quick-card,
+body.dark .feature-card,
+body.dark .home-about-card {
+    background:#14283d;
+    border-color:#263d54;
+}
+
+body.dark .live-home-info h3,
+body.dark .quick-card h3,
+body.dark .feature-info h3,
+body.dark .home-about-card h2 {
+    color:white;
+}
+
+body.dark .live-home-info p,
+body.dark .quick-card p,
+body.dark .feature-info p,
+body.dark .home-about-card p {
+    color:#c0cbd7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="app-header">
+
+    <div class="brand">
+        <img src="kfgc.jpg" alt="KFGC Logo">
+
+        <div>
+            <h2>KFGC MEDIA APP</h2>
+            <small>KIRINDA FULL GOSPEL CHURCH</small>
+        </div>
+        <div class="header-account">
+        <a href="profile.html" class="header-profile-link" aria-label="Open profile">
+          <img id="headerDp" src="user.jpg" alt="" class="header-avatar">
+        </a>
+        <span id="headerName" class="header-name">Member</span>
+    </div>
+    </div>
+
+    <div class="header-actions">
+
+        <button onclick="showPage('notifications')"
+        aria-label="Notifications">
+            <i class="fas fa-bell"></i>
+        </button>
+
+        <button onclick="toggleTheme()"
+        aria-label="Change theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="app-container">
+<!-- ================= HOME ================= -->
+
+<section class="page active" id="home">
+
+    <!-- WELCOME HERO -->
+    <div class="home-hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                <i class="fas fa-church"></i>
+                KIRINDA FULL GOSPEL CHURCH
+            </span>
+
+            <h1 id="greeting">Welcome to KFGC!</h1>
+
+            <p>
+                A place of worship, prayer, fellowship
+                and spiritual transformation.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button onclick="showPage('sermons')">
+                    Explore Sermons
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <button class="hero-outline"
+                onclick="showPage('about')">
+                    About Us
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoration">
+            <i class="fas fa-cross"></i>
+        </div>
+
+    </div>
+
+
+    <!-- LIVE TV BANNER -->
+
+    <div class="live-home-card"
+    onclick="showPage('live')">
+
+        <div class="live-home-icon">
+            <i class="fas fa-play"></i>
+        </div>
+
+        <div class="live-home-info">
+
+            <span>WATCH KFGC</span>
+
+            <h3>Live TV & Broadcast</h3>
+
+            <p>Join our worship services online.</p>
+
+        </div>
+
+        <i class="fas fa-chevron-right live-arrow"></i>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Explore KFGC</h2>
+            <p>Everything you need in one place</p>
+        </div>
+
+        <span>FEATURES</span>
+
+    </div>
+
+
+    <div class="quick-grid">
+
+        <div class="quick-card"
+        onclick="showPage('bible')">
+
+            <i class="fas fa-book-bible"></i>
+            <h3>Holy Bible</h3>
+            <p>Read God's Word</p>
+
+        </div>
+
+
+        <div class="quick-card"
+        onclick="showPage('sermons')">
+
+            <i class="fas fa-headphones"></i>
+            <h3>Sermons</h3>
+            <p>Listen and learn</p>
+
+        </div>
+
+
+        <div class="quick-card"
+        onclick="showPage('prayer')">
+
+            <i class="fas fa-hands-praying"></i>
+            <h3>Prayer</h3>
+            <p>Share your prayers</p>
+
+        </div>
+
+
+        <div class="quick-card"
+        onclick="showPage('events')">
+
+            <i class="fas fa-calendar-days"></i>
+            <h3>Events</h3>
+            <p>Church activities</p>
+
+        </div>
+
+
+        <div class="quick-card"
+        onclick="showPage('donations')">
+
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>Giving</h3>
+            <p>Support ministry</p>
+
+        </div>
+
+
+        <div class="quick-card"
+        onclick="showPage('services')">
+
+            <i class="fas fa-church"></i>
+            <h3>Services</h3>
+            <p>Join worship</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DAILY SCRIPTURE -->
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Daily Scripture</h2>
+            <p>Feed your spirit every day</p>
+        </div>
+
+        <span>WORD OF GOD</span>
+
+    </div>
+
+
+    <div class="home-verse-card">
+
+        <div class="verse-top">
+            <i class="fas fa-book-open"></i>
+            <span>TODAY'S WORD</span>
+        </div>
+
+        <i class="fas fa-quote-left verse-quote"></i>
+
+        <p>
+            And, lo, I am with you always,
+            even unto the end of the world. Amen.
+        </p>
+
+        <strong>Matthew 28:20 (KJV)</strong>
+
+        <button onclick="showPage('bible')">
+            Read the Bible
+            <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+
+    <!-- DISCOVER KFGC -->
+
+    <div class="section-heading">
+
+        <div>
+            <h2>Discover KFGC</h2>
+            <p>Grow, connect and worship together</p>
+        </div>
+
+        <span>OUR CHURCH</span>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <img src="worship.jpg"
+            alt="KFGC worship">
+
+            <div class="feature-info">
+
+                <h3>Worship Together</h3>
+
+                <p>
+                    Join our church family as we
+                    worship and praise God together.
+                </p>
+
+                <button onclick="showPage('services')">
+                    Our Services
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <img src="grow.jpg"
+            alt="Spiritual growth">
+
+            <div class="feature-info">
+
+                <h3>Grow in Faith</h3>
+
+                <p>
+                    Discover opportunities for
+                    spiritual growth and discipleship.
+                </p>
+
+                <button onclick="showPage('discover')">
+                    Discover More
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABOUT CHURCH -->
+
+    <div class="home-about-card">
+
+        <div>
+            <span>OUR CHURCH FAMILY</span>
+
+            <h2>Welcome Home!</h2>
+
+            <p>
+                We are glad you are part of the
+                Kirinda Full Gospel Church family.
+                Let us grow together in Christ.
+            </p>
+
+            <button onclick="showPage('about')">
+                Learn About KFGC
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <i class="fas fa-church"></i>
+
+    </div>
+
+</section>
+
+<!-- DISCOVER PAGE -->
+<section class="page" id="discover">
+
+    <h1 class="page-title">Discover</h1>
+    <p class="page-description">
+        Explore faith, worship and everything happening at KFGC.
+    </p>
+
+    <div class="discover-search">
+        <i class="fas fa-search"></i>
+        <input type="text"
+               id="discoverSearch"
+               placeholder="Search for sermons, events, prayer..."
+               oninput="filterDiscover()">
+    </div>
+
+    <div class="discover-grid">
+
+        <div class="discover-card" data-name="sermons preaching messages">
+            <i class="fas fa-microphone"></i>
+            <h3>Sermons</h3>
+            <p>Listen to powerful messages and teachings.</p>
+            <button onclick="showPage('sermons')">Explore</button>
+        </div>
+
+        <div class="discover-card" data-name="live tv broadcast">
+            <i class="fas fa-tv"></i>
+            <h3>Live TV</h3>
+            <p>Watch KFGC services and live broadcasts.</p>
+            <button onclick="showPage('live')">Watch Now</button>
+        </div>
+
+        <div class="discover-card" data-name="worship music praise">
+            <i class="fas fa-music"></i>
+            <h3>Worship & Music</h3>
+            <p>Experience praise and worship.</p>
+            <button onclick="showPage('sermons')">Explore</button>
+        </div>
+
+        <div class="discover-card" data-name="events activities calendar">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Church Events</h3>
+            <p>Discover upcoming church activities.</p>
+            <button onclick="showPage('events')">View Events</button>
+        </div>
+
+        <div class="discover-card" data-name="prayer requests">
+            <i class="fas fa-praying-hands"></i>
+            <h3>Prayer</h3>
+            <p>Share your prayer requests with us.</p>
+            <button onclick="showPage('prayer')">Pray Now</button>
+        </div>
+
+        <div class="discover-card" data-name="services sunday worship">
+            <i class="fas fa-church"></i>
+            <h3>Church Services</h3>
+            <p>Find our worship schedules and services.</p>
+            <button onclick="showPage('services')">Explore</button>
+        </div>
+
+        <div class="discover-card" data-name="giving donations tithe offering">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>Giving</h3>
+            <p>Support the work and ministry of God.</p>
+            <button onclick="showPage('donations')">Give Now</button>
+        </div>
+
+        <div class="discover-card" data-name="bible scripture study">
+            <i class="fas fa-book-bible"></i>
+            <h3>Bible Study</h3>
+            <p>Read and grow in God's Word.</p>
+            <button onclick="showPage('bible')">Read Bible</button>
+        </div>
+
+        <div class="discover-card" data-name="about kfgc church history mission vision leadership">
+    <i class="fas fa-church"></i>
+    <h3>About KFGC</h3>
+    <p>Discover our church, vision, mission and leadership.</p>
+    <button onclick="showPage('about')">Learn More</button>
+</div>
+        
+    </div>
+
+</section>
+<!-- BIBLE -->
+<section class="page" id="bible">
+
+    <iframe
+        src="bible.html"
+        title="KFGC Bible Community"
+        style="
+            width:100%;
+            min-height:1100px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+<!-- ABOUT KFGC -->
+<section class="page" id="about">
+
+    <iframe
+        src="about-us.html"
+        title="About Kirinda Full Gospel Church"
+        style="
+            width:100%;
+            min-height:1600px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+<!-- SERMONS -->
+<section class="page" id="sermons">
+
+    <iframe
+        src="sermons.html"
+        title="KFGC Sermons"
+        style="
+            width:100%;
+            min-height:1200px.discover-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg, #fff);
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+}
+
+.discover-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 15px;
+    color: inherit;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.discover-card {
+    background: var(--card-bg, #fff);
+    padding: 20px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(128,128,128,.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.discover-card > i {
+    font-size: 27px;
+    color: #d9a441;
+    margin-bottom: 12px;
+}
+
+.discover-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.discover-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: .75;
+    min-height: 38px;
+}
+
+.discover-card button {
+    width: 100%;
+    border: none;
+    background: #08203a;
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+@media(max-width:350px) {
+    .discover-grid {
+        grid-template-columns: 1fr;
+    }
+}
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<!-- LIVE TV -->
+<section class="page" id="live">
+
+    <iframe
+        src="live.html"
+        title="KFGC Live TV"
+        style="
+            width:100%;
+            min-height:1400px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<!-- PRAYER -->
+<section class="page" id="prayer">
+
+    <iframe
+        src="prayer-request.html"
+        title="KFGC Prayer Requests"
+        style="
+            width:100%;
+            min-height:1400px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+<!-- EVENTS -->
+<section class="page" id="events">
+
+    <iframe
+        src="events.html"
+        title="KFGC Events and Activities"
+        style="
+            width:100%;
+            min-height:1400px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<!-- DONATIONS -->
+<section class="page" id="donations">
+
+    <iframe
+        src="donations.html"
+        title="KFGC Giving and Donations"
+        style="
+            width:100%;
+            min-height:1400px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+<!-- NOTIFICATIONS -->
+<section class="page" id="notifications">
+
+    <iframe
+        src="notifications.html"
+        title="KFGC Notifications"
+        style="
+            width:100%;
+            min-height:1200px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section class="page" id="profile">
+
+    <iframe
+        src="profile.html"
+        title="KFGC Member Profile"
+        style="
+            width:100%;
+            min-height:1100px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<!-- CHURCH SERVICES -->
+<section class="page" id="services">
+
+    <iframe
+        src="services.html"
+        title="KFGC Church Services"
+        style="
+            width:100%;
+            min-height:1400px;
+            border:none;
+            display:block;
+            background:transparent;
+        ">
+    </iframe>
+
+</section>
+
+
+<footer class="app-footer">
+    Kirinda Full Gospel Church<br>
+    Nyendo - Masaka, Uganda<br>
+    © 2026 KFGC Media App
+</footer>
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-item active"
+    onclick="showPage('home', this)">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+    </button>
+
+    <button class="nav-item"
+    onclick="showPage('discover', this)">
+        <i class="fas fa-compass"></i>
+        <span>Discover</span>
+    </button>
+
+    <button class="nav-item"
+    onclick="showPage('bible', this)">
+        <i class="fas fa-book-bible"></i>
+        <span>Bible</span>
+    </button>
+
+    <button class="nav-item"
+    onclick="showPage('notifications', this)">
+        <i class="fas fa-bell"></i>
+        <span>Alerts</span>
+    </button>
+
+    <button class="nav-item"
+    onclick="showPage('profile', this)">
+        <i class="fas fa-user"></i>
+        <span>You</span>
+    </button>
+
+</nav>
+
+
+<script>
+
+/* =================================
+   PAGE NAVIGATION
+================================= */
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const navButton = document.querySelector(
+            `.nav-item[onclick*="'${pageId}'"]`
+        );
+
+        if (navButton) navButton.classList.add("active");
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =================================
+   DARK / LIGHT THEME
+================================= */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "kfgc_theme",
+        isDark ? "dark" : "light"
+    );
+
+    updateAllPagesTheme();
+
+    const icon = document.querySelector("#themeToggleBtn i");
+
+    if (icon) {
+        icon.className = isDark
+            ? "fas fa-sun"
+            : "fas fa-moon";
+    }
+}
+    /* =========================
+   SYNC THEME WITH ALL PAGES
+========================= */
+
+function updateAllPagesTheme() {
+
+    const isDark = document.body.classList.contains("dark");
+
+    const frames = document.querySelectorAll("iframe");
+
+    frames.forEach(frame => {
+
+        try {
+
+            const frameBody = frame.contentDocument.body;
+
+            if (!frameBody) return;
+
+            frameBody.classList.toggle("dark", isDark);
+
+            frame.contentDocument.documentElement
+                .classList.toggle("dark", isDark);
+
+        } catch (error) {
+
+            console.log("Theme sync unavailable:", error);
+
+        }
+
+    });
+
+}
+
+
+/* APPLY THEME WHEN AN IFRAME LOADS */
+
+document.querySelectorAll("iframe").forEach(frame => {
+
+    frame.addEventListener("load", function() {
+
+        updateAllPagesTheme();
+
+    });
+
+});
+
+
+/* APPLY THEME WHEN APP OPENS */
+
+window.addEventListener("load", function() {
+
+    updateAllPagesTheme();
+
+});
+    
+/* LOAD SAVED THEME */
+
+(function() {
+
+    const savedTheme = localStorage.getItem("kfgc_theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("themeIcon").className = "fas fa-sun";
+    }
+
+})();
+
+
+/* =================================
+   AUTOMATIC GREETING
+================================= */
+
+function updateGreeting() {
+
+    const hour = new Date().getHours();
+
+    let greeting = "Good Evening";
+
+    if (hour < 12) {
+        greeting = "Good Morning";
+    } else if (hour < 17) {
+        greeting = "Good Afternoon";
+    }
+
+    document.getElementById("greeting").textContent =
+        greeting + ", Welcome to KFGC!";
+}
+
+updateGreeting();
+
+  
+  function filterDiscover() {
+    const input = document.getElementById("discoverSearch");
+    const query = input.value.toLowerCase();
+
+    document.querySelectorAll(".discover-card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        card.style.display = name.includes(query) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

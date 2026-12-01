@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KFGC Live TV</title>
+
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --navy:#08203a;
+    --gold:#d9a441;
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --text:#172337;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+
+.live-header {
+    background:var(--navy);
+    color:white;
+    padding:25px 18px;
+    text-align:center;
+}
+
+.live-header img {
+    width:65px;
+    height:65px;
+    object-fit:contain;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.live-header h2 {
+    font-size:21px;
+}
+
+.live-header p {
+    color:#ddd;
+    margin-top:7px;
+    font-size:13px;
+}
+
+.container {
+    padding:18px;
+    max-width:850px;
+    margin:auto;
+}
+
+.section-title {
+    font-size:19px;
+    margin:25px 0 15px;
+}
+
+.player-card {
+    background:#000;
+    border-radius:17px;
+    overflow:hidden;
+    box-shadow:0 5px 20px #0002;
+}
+
+.player {
+    position:relative;
+    padding-bottom:56.25%;
+    height:0;
+}
+
+.player iframe {
+    position:absolute;
+    width:100%;
+    height:100%;
+    border:0;
+    top:0;
+    left:0;
+}
+
+.live-label {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#ffe5e5;
+    color:#c62828;
+    padding:7px 12px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:13px;
+}
+
+.live-dot {
+    width:8px;
+    height:8px;
+    background:red;
+    border-radius:50%;
+}
+
+.info-card {
+    background:var(--card);
+    padding:18px;
+    border-radius:15px;
+    margin-top:15px;
+    box-shadow:0 3px 12px #0000000c;
+}
+
+.info-card h3 {
+    margin-bottom:9px;
+}
+
+.info-card p {
+    font-size:14px;
+    line-height:1.6;
+    color:#687386;
+}
+
+.buttons {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.btn {
+    text-decoration:none;
+    padding:12px 17px;
+    border-radius:9px;
+    font-weight:bold;
+    font-size:13px;
+}
+
+.btn-primary {
+    background:var(--navy);
+    color:white;
+}
+
+.btn-gold {
+    background:var(--gold);
+    color:#172337;
+}
+
+.channel-card {
+    background:var(--navy);
+    color:white;
+    padding:22px;
+    border-radius:16px;
+    margin-top:20px;
+    text-align:center;
+}
+
+.channel-card i {
+    font-size:35px;
+    color:var(--gold);
+    margin-bottom:12px;
+}
+
+.channel-card p {
+    font-size:13px;
+    color:#ddd;
+    line-height:1.6;
+    margin:10px 0;
+}
+
+.footer {
+    text-align:center;
+    padding:25px 15px;
+    color:#777;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="live-header">
+
+    <img src="kfgc.jpg" alt="KFGC Logo">
+
+    <h2>KFGC LIVE TV</h2>
+
+    <p>Kirinda Full Gospel Church | Nyendo - Masaka</p>
+
+</header>
+
+<main class="container">
+
+    <h3 class="section-title">Live Church Broadcast</h3>
+
+    <div class="live-label">
+        <span class="live-dot"></span>
+        LIVE BROADCAST
+    </div>
+
+    <div class="player-card">
+
+        <div class="player">
+
+            <iframe
+                src="https://www.youtube.com/embed/live_stream?channel=UCbg2Da3jAPU13EZd6WyKjRw"
+                title="KFGC Live Broadcast"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>Welcome to KFGC Live TV</h3>
+
+        <p>
+            Join Kirinda Full Gospel Church for live worship,
+            powerful preaching, prayer and spiritual encouragement.
+            Stay connected wherever you are.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn btn-primary"
+               href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"
+               target="_blank">
+                <i class="fab fa-youtube"></i>
+                Visit YouTube
+            </a>
+
+            <a class="btn btn-gold"
+               href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO?sub_confirmation=1"
+               target="_blank">
+                Subscribe
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="channel-card">
+
+        <i class="fab fa-youtube"></i>
+
+        <h3>Stay Connected</h3>
+
+        <p>
+            Subscribe to our official YouTube channel
+            and never miss our sermons, worship sessions
+            and church broadcasts.
+        </p>
+
+        <a class="btn btn-gold"
+           href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"
+           target="_blank">
+            Explore KFGC Media
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    Kirinda Full Gospel Church<br>
+    Nyendo - Masaka, Uganda<br><br>
+    © 2026 KFGC Media
+
+</footer>
+
+</body>
+</html>
