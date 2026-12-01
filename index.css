@@ -335,7 +335,473 @@ body {
 .nav-item.active i {
     transform: translateY(-2px);
    }
+/* FOOTER */
 
+.app-footer {
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:700px) {
+    .quick-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+  .discover-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg, #fff);
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+}
+
+.discover-search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    background: transparent;
+    font-size: 15px;
+    color: inherit;
+}
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.discover-card {
+    background: var(--card-bg, #fff);
+    padding: 20px 14px;
+    border-radius: 18px;
+    border: 1px solid rgba(128,128,128,.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.discover-card > i {
+    font-size: 27px;
+    color: #d9a441;
+    margin-bottom: 12px;
+}
+
+.discover-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.discover-card p {
+    font-size: 12px;
+    line-height: 1.5;
+    opacity: .75;
+    min-height: 38px;
+}
+
+.discover-card button {
+    width: 100%;
+    border: none;
+    background: #08203a;
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+@media(max-width:350px) {
+    .discover-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    /* =========================
+   KFGC MODERN HOME PAGE
+========================= */
+
+.home-hero {
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(135deg,#071a32,#0d3b65);
+    color:white;
+    padding:35px 23px;
+    border-radius:22px;
+    margin-bottom:25px;
+    min-height:230px;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    max-width:85%;
+}
+
+.hero-label {
+    color:#e2b95e;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.home-hero h1 {
+    font-size:30px;
+    margin:20px 0 12px;
+    line-height:1.2;
+}
+
+.home-hero p {
+    font-size:14px;
+    color:#d6e0ec;
+    line-height:1.6;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.hero-buttons button {
+    background:#d9a441;
+    color:#08203a;
+    border:none;
+    padding:12px 16px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.hero-buttons .hero-outline {
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.hero-decoration {
+    position:absolute;
+    right:15px;
+    bottom:-15px;
+    font-size:120px;
+    color:rgba(255,255,255,.07);
+}
+
+
+/* LIVE TV */
+
+.live-home-card {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:#fff;
+    padding:17px;
+    border-radius:16px;
+    margin-bottom:28px;
+    box-shadow:0 4px 15px rgba(0,0,0,.06);
+    cursor:pointer;
+}
+
+.live-home-icon {
+    width:48px;
+    height:48px;
+    min-width:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#08203a;
+    color:#d9a441;
+    border-radius:14px;
+}
+
+.live-home-info {
+    flex:1;
+}
+
+.live-home-info span {
+    font-size:10px;
+    color:#d9a441;
+    font-weight:bold;
+}
+
+.live-home-info h3 {
+    font-size:15px;
+    color:#08203a;
+    margin:4px 0;
+}
+
+.live-home-info p {
+    font-size:11px;
+    color:#777;
+}
+
+.live-arrow {
+    color:#d9a441;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:27px 0 15px;
+}
+
+.section-heading h2 {
+    font-size:19px;
+}
+
+.section-heading p {
+    font-size:11px;
+    color:#888;
+    margin-top:5px;
+}
+
+.section-heading > span {
+    font-size:9px;
+    color:#d9a441;
+    font-weight:bold;
+    letter-spacing:.7px;
+}
+
+
+/* QUICK GRID */
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.quick-card {
+    background:#fff;
+    padding:17px 8px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 3px 12px rgba(0,0,0,.04);
+    cursor:pointer;
+    border:1px solid #eee;
+}
+
+.quick-card i {
+    font-size:23px;
+    color:#d9a441;
+    margin-bottom:11px;
+}
+
+.quick-card h3 {
+    font-size:12px;
+    color:#08203a;
+}
+
+.quick-card p {
+    font-size:9px;
+    color:#888;
+    margin-top:5px;
+}
+
+
+/* DAILY VERSE */
+
+.home-verse-card {
+    background:linear-gradient(135deg,#08203a,#10436d);
+    color:white;
+    padding:24px;
+    border-radius:19px;
+    position:relative;
+    overflow:hidden;
+}
+
+.verse-top {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:#e0b65b;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.verse-quote {
+    color:#d9a441;
+    font-size:23px;
+    margin:24px 0 12px;
+}
+
+.home-verse-card p {
+    font-size:18px;
+    line-height:1.7;
+    font-weight:500;
+}
+
+.home-verse-card strong {
+    display:block;
+    margin-top:17px;
+    color:#e0b65b;
+    font-size:13px;
+}
+
+.home-verse-card button {
+    margin-top:20px;
+    padding:11px 16px;
+    border:none;
+    border-radius:8px;
+    background:#d9a441;
+    color:#08203a;
+    font-weight:bold;
+}
+
+
+/* FEATURE CARDS */
+
+.feature-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.feature-card {
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.feature-card img {
+    width:100%;
+    height:125px;
+    object-fit:cover;
+}
+
+.feature-info {
+    padding:13px;
+}
+
+.feature-info h3 {
+    font-size:14px;
+    color:#08203a;
+}
+
+.feature-info p {
+    font-size:11px;
+    color:#777;
+    line-height:1.6;
+    margin:8px 0 12px;
+}
+
+.feature-info button {
+    background:#08203a;
+    color:white;
+    border:none;
+    border-radius:7px;
+    padding:9px 11px;
+    font-size:11px;
+}
+
+
+/* ABOUT CARD */
+
+.home-about-card {
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:18px;
+    padding:22px;
+    margin-top:25px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.home-about-card > div {
+    flex:1;
+}
+
+.home-about-card span {
+    color:#d9a441;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.home-about-card h2 {
+    font-size:19px;
+    color:#08203a;
+    margin:9px 0;
+}
+
+.home-about-card p {
+    font-size:12px;
+    color:#777;
+    line-height:1.6;
+}
+
+.home-about-card button {
+    margin-top:14px;
+    background:#08203a;
+    color:white;
+    border:none;
+    padding:11px 13px;
+    border-radius:8px;
+    font-size:11px;
+}
+
+.home-about-card > i {
+    font-size:45px;
+    color:#d9a441;
+   }
+/* MOBILE */
+
+@media(max-width:400px) {
+
+    .quick-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .home-hero h1 {
+        font-size:25px;
+    }
+
+    .home-hero {
+        padding:28px 18px;
+    }
+
+    .feature-card img {
+        height:105px;
+    }
+
+}
+
+/* DARK THEME */
+
+body.dark .live-home-card,
+body.dark .quick-card,
+body.dark .feature-card,
+body.dark .home-about-card {
+    background:#14283d;
+    border-color:#263d54;
+}
+
+body.dark .live-home-info h3,
+body.dark .quick-card h3,
+body.dark .feature-info h3,
+body.dark .home-about-card h2 {
+    color:white;
+}
+
+body.dark .live-home-info p,
+body.dark .quick-card p,
+body.dark .feature-info p,
+body.dark .home-about-card p {
+    color:#c0cbd7;
+   }
 
 /* =========================
    KFGC FEATURED SLIDER
