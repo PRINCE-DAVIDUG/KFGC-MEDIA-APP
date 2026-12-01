@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Settings-KFGC MEDIA APP</title>
+<!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Shared JS -->
+    <script defer src="script.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body class="font-md"> <!-- default font size: medium -->
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" role="banner" aria-label="Settings header">
+      <img class="logo" src="kfgc.jpg" alt="KFGC Logo (replace logo.png)" />
+    </div>
+
+    <div class="title">Settings</div>
+
+        <div class="header-actions">
+      <button id="theme-toggle" class="theme-btn" aria-pressed="false" title="Toggle dark mode">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+      </button>
+         </div>
+  </header>
+
+  <!-- ========== MAIN CONTAINER ========== -->
+  <main class="container" role="main">
+<!-- PREMIUM WELCOME BANNER -->
+<section class="settings-welcome">
+  <div class="welcome-content">
+    <span class="welcome-tag">
+      <i class="fas fa-cog"></i> APP PREFERENCES
+    </span>
+
+    <h2>Settings & Preferences</h2>
+
+    <p>
+      Personalize your KFGC Media App experience.
+      Manage your account, appearance and preferences.
+    </p>
+  </div>
+
+  <div class="welcome-icon">
+    <i class="fas fa-sliders"></i>
+  </div>
+</section>
+    <!-- GENERAL -->
+    <div class="section-label">General</div>
+
+    <div class="card" id="card-live" title="Check live streaming status">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-broadcast-tower"></i></div>
+        <div style="min-width:0">
+          <div class="card-title">Live Service</div>
+          <div class="card-sub" id="live-sub">No live service detected</div>
+        </div>
+      </div>
+      <div class="card-right">
+        <button id="live-check" class="toggle" aria-pressed="false"><i class="fa fa-check"></i> Check now</button>
+        <div class="badge" id="live-badge" style="display:none">LIVE</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openShare()" role="button" aria-label="Share app card">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-share-nodes"></i></div>
+        <div>
+          <div class="card-title">Share App</div>
+          <div class="card-sub">Invite friends to KFGC Media App</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="card" onclick="rateApp()" role="button" aria-label="Rate app card">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-star"></i></div>
+        <div>
+          <div class="card-title">Rate App</div>
+          <div class="card-sub">Leave a rating to support us</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+<!-- NOTIFICATION PREFERENCES -->
+<div class="section-label">Notifications</div>
+
+<div class="card notification-card">
+  <div class="card-info">
+    <div class="icon-wrap">
+      <i class="fas fa-bell"></i>
+    </div>
+    <div>
+      <div class="card-title">Notification Preferences</div>
+      <div class="card-sub">Choose which church updates you receive.</div>
+    </div>
+  </div>
+
+  <div class="notification-options">
+
+    <label class="notification-option">
+      <div>
+        <strong>Church Announcements</strong>
+        <small>Important church news and updates.</small>
+      </div>
+      <input type="checkbox" class="notification-toggle" data-notification="announcements" checked>
+    </label>
+
+    <label class="notification-option">
+      <div>
+        <strong>Church Events</strong>
+        <small>Upcoming services and activities.</small>
+      </div>
+      <input type="checkbox" class="notification-toggle" data-notification="events" checked>
+    </label>
+
+    <label class="notification-option">
+      <div>
+        <strong>New Sermons</strong>
+        <small>Notifications about newly uploaded sermons.</small>
+      </div>
+      <input type="checkbox" class="notification-toggle" data-notification="sermons" checked>
+    </label>
+
+    <label class="notification-option">
+      <div>
+        <strong>Prayer Updates</strong>
+        <small>Updates about prayer activities.</small>
+      </div>
+      <input type="checkbox" class="notification-toggle" data-notification="prayers" checked>
+    </label>
+
+  </div>
+  </div>
+    <!-- APPEARANCE -->
+    <div class="section-label">Appearance</div>
+
+    <!-- THEME MODE SELECTOR -->
+<div class="theme-card">
+  <div class="theme-heading">
+    <div class="icon-wrap">
+      <i class="fas fa-palette"></i>
+    </div>
+    <div>
+      <div class="card-title">App Theme</div>
+      <div class="card-sub">Choose how KFGC Media App looks</div>
+    </div>
+  </div>
+
+  <div class="theme-options">
+
+    <button class="theme-option" data-theme-choice="light">
+      <i class="fas fa-sun"></i>
+      <span>Light</span>
+      <i class="fas fa-check-circle selected-icon"></i>
+    </button>
+
+    <button class="theme-option" data-theme-choice="dark">
+      <i class="fas fa-moon"></i>
+      <span>Dark</span>
+      <i class="fas fa-check-circle selected-icon"></i>
+    </button>
+
+    <button class="theme-option" data-theme-choice="system">
+      <i class="fas fa-mobile-screen"></i>
+      <span>System</span>
+      <i class="fas fa-check-circle selected-icon"></i>
+    </button>
+
+  </div>
+</div>
+    <div class="card" id="card-font">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-font"></i></div>
+        <div>
+          <div class="card-title">Font Size</div>
+          <div class="card-sub">Adjust readability across the app</div>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <div class="size-options" role="tablist" aria-label="Font sizes">
+          <button class="size-btn" data-size="sm" aria-pressed="false">A</button>
+          <button class="size-btn active" data-size="md" aria-pressed="true">A</button>
+          <button class="size-btn" data-size="lg" aria-pressed="false">A+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="section-label">Account</div>
+
+    <div class="card" onclick="openProfile()" role="button">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-user"></i></div>
+        <div>
+          <div class="card-title">Profile</div>
+          <div class="card-sub">Name, email, phone</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="card" onclick="openChangePassword()" role="button">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-lock"></i></div>
+        <div>
+          <div class="card-title">Change Password</div>
+          <div class="card-sub">Update your login password</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="card" onclick="openPrivacy()" role="button">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-shield-halved"></i></div>
+        <div>
+          <div class="card-title">Privacy & Data</div>
+          <div class="card-sub">Manage collected data & storage</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <!-- SUPPORT / ABOUT -->
+    <div class="section-label">Support</div>
+
+    <div class="card" onclick="openSupport()" role="button">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-headset"></i></div>
+        <div>
+          <div class="card-title">Contact Support</div>
+          <div class="card-sub">Message the KFGC media team</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+
+    <div class="card" onclick="openAbout()" role="button">
+      <div class="card-left">
+        <div class="icon-wrap"><i class="fa fa-info-circle"></i></div>
+        <div>
+          <div class="card-title">About</div>
+          <div class="card-sub">Version info, licenses, developer</div>
+        </div>
+      </div>
+      <div class="card-right"><i class="fa fa-angle-right"></i></div>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER NAV ========== -->
+  <nav class="footer" role="navigation" aria-label="Footer navigation">
+    <a class="nav-link" href="index.html" title="Home">
+      <i class="fa fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a class="nav-link" href="events.html" title="Events">
+      <i class="fa fa-calendar-days"></i>
+      <span>Events</span>
+    </a>
+    <a class="nav-link" href="sermons.html" title="Live">
+      <i class="fa fa-circle-play"></i>
+      <span>Live</span>
+    </a>
+    <a class="nav-link active" href="settings.html" title="Settings">
+      <i class="fa fa-gear"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <!-- ========== MODALS (hidden by default) ========== -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Modal</h3>
+      <div id="modal-content">
+        <!-- dynamic content inserted here -->
+      </div>
+      <div class="actions" style="margin-top:12px;">
+        <button class="btn ghost" onclick="closeModal()">Close</button>
+        <button id="modal-primary" class="btn primary" onclick="modalPrimaryAction()">OK</button>
+      </div>
+    </div>
+  </div>
+<style>
+/* =========================================
+   KFGC MEDIA APP — SETTINGS STYLES
+   Theme: Navy Blue & Gold (Church Elegant)
+   ========================================= */
+
+/* ---------- RESET ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+/* ---------- THEME VARIABLES ---------- */
+:root {
+  --navy: #08203a;
+  --gold: #d9a441;
+  --light: #ffffff;
+  --gray: #7a7a7a;
+  --border: #e5e5e5;
+  --card-bg: #ffffff;
+}
+
+/* ---------- DARK MODE ---------- */
+html.dark,
+body.dark {
+  background: #0e1624;
+  color: #eaeaea;
+}
+html.dark .card,
+body.dark .card {
+  background: #141f33;
+  color: #eaeaea;
+}
+
+body.dark .card-sub,
+body.dark .section-label {
+  color: #b5b5b5;
+}
+
+/* ---------- FONT SIZES ---------- */
+body.font-sm { font-size: 14px; }
+body.font-md { font-size: 16px; }
+body.font-lg { font-size: 18px; }
+
+/* ---------- HEADER ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--navy);
+  color: #fff;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.title {
+  flex: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.header-actions button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+  padding: 16px;
+  padding-bottom: 90px;
+}
+
+/* ---------- SECTION LABEL ---------- */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 28px 5px 13px;
+  color: var(--primary);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- CARDS ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  cursor: pointer;
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.icon-wrap {
+  width: 40px;
+  height: 40px;
+  background: rgba(217,164,65,0.15);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+.card-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-sub {
+  font-size: 0.85rem;
+  color: var(--gray);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+}
+
+/* ---------- LIVE BADGE ---------- */
+.badge {
+  background: red;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* ---------- BUTTONS ---------- */
+.toggle {
+  border: none;
+  background: var(--gold);
+  color: #000;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--gold);
+  color: #000;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+/* ---------- FONT SIZE SELECT ---------- */
+.size-options {
+  display: flex;
+  gap: 6px;
+}
+
+.size-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.size-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+/* ---------- FOOTER NAV ---------- */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--light);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--gray);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+.nav-link i {
+  font-size: 1.1rem;
+}
+
+.nav-link.active {
+  color: var(--gold);
+}
+
+/* ---------- MODAL ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal {
+  background: var(--light);
+  border-radius: 14px;
+  padding: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.modal h3 {
+  margin-bottom: 10px;
+}
+
+/* ---------- ACCESSIBILITY ---------- */
+.card:active {
+  transform: scale(0.98);
+}
+
+  /* =====================================
+   KFGC MODERN APPEARANCE SELECTOR
+===================================== */
+
+:root {
+  --kfgc-orange: #E75C26;
+  --kfgc-navy: #08203a;
+}
+
+/* Theme selection card */
+.theme-card {
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.theme-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.theme-option {
+  position: relative;
+  min-height: 90px;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: 0.2s ease;
+}
+
+.theme-option > i:first-child {
+  font-size: 1.35rem;
+  color: var(--kfgc-orange);
+}
+
+.theme-option.selected {
+  border: 2px solid var(--kfgc-orange);
+  background: rgba(231,92,38,0.09);
+  font-weight: 700;
+}
+
+.selected-icon {
+  display: none;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  color: var(--kfgc-orange);
+  font-size: 0.85rem;
+}
+
+.theme-option.selected .selected-icon {
+  display: block;
+}
+
+/* Dark theme */
+body.dark .theme-card {
+  background: #141f33;
+  color: #fff;
+}
+
+body.dark .theme-option {
+  border-color: #34435a;
+}
+
+body.dark .theme-option.selected {
+  background: rgba(231,92,38,0.16);
+  border-color: var(--kfgc-orange);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 360px) {
+  .theme-options {
+    gap: 6px;
+  }
+
+  .theme-option {
+    min-height: 82px;
+    font-size: 0.75rem;
+  }
+  }
+
+  /* =========================================
+   KFGC PREMIUM SETTINGS DASHBOARD
+========================================= */
+
+:root {
+  --primary: #E75C26;
+  --navy: #08203a;
+  --page-bg: #f3f5f9;
+  --surface: #ffffff;
+  --text: #172337;
+  --muted: #7b8493;
+  --line: #e8ebf0;
+}
+
+/* Main background */
+body {
+  background: var(--page-bg);
+  color: var(--text);
+  transition: background .3s ease, color .3s ease;
+}
+
+/* Premium header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 18px;
+  background: linear-gradient(120deg, #08203a, #123b60);
+  box-shadow: 0 4px 15px rgba(0,0,0,.12);
+}
+
+.logo {
+  width: 43px;
+  height: 43px;
+  border: 2px solid rgba(255,255,255,.7);
+}
+
+.title {
+  font-size: 1.2rem;
+  letter-spacing: .3px;
+}
+
+/* Main content */
+.container {
+  max-width: 760px;
+  margin: auto;
+  padding: 18px 16px 100px;
+}
+
+/* Section headings */
+.section-label {
+  margin: 25px 5px 12px;
+  color: var(--primary);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* Premium cards */
+.card,
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(20,35,55,.045);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover,
+.theme-card:hover {
+  box-shadow: 0 7px 20px rgba(20,35,55,.09);
+}
+
+.card:active {
+  transform: scale(.985);
+}
+
+/* Colourful icon backgrounds */
+.icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(231,92,38,.16),
+    rgba(231,92,38,.05)
+  );
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+/* Card typography */
+.card-title {
+  font-size: .96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-sub {
+  margin-top: 4px;
+  font-size: .79rem;
+  color: var(--muted);
+}
+
+/* Live service button */
+.toggle {
+  background: var(--primary);
+  color: white;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-weight: 600;
+}
+
+/* Font size buttons */
+.size-btn {
+  min-width: 35px;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.size-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+/* Premium bottom navigation */
+.footer {
+  height: 70px;
+  z-index: 100;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px rgba(0,0,0,.05);
+}
+
+.nav-link {
+  gap: 5px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-link.active i {
+  transform: translateY(-2px);
+}
+
+/* Modal */
+.modal-backdrop {
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  color: var(--text);
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+  animation: modalEnter .25s ease;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark mode */
+body.dark {
+  --page-bg: #0b1422;
+  --surface: #141f30;
+  --text: #f1f4f9;
+  --muted: #a3afc0;
+  --line: #29384d;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+body.dark .card,
+body.dark .theme-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+body.dark .card-title,
+body.dark .modal {
+  color: var(--text);
+}
+
+body.dark .footer {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+body.dark .modal {
+  background: var(--surface);
+}
+
+body.dark .btn.ghost {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* Small screens */
+@media(max-width: 480px) {
+  .container {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .card-sub {
+    font-size: .75rem;
+  }
+  }
+
+  /* =====================================
+   PREMIUM SETTINGS WELCOME BANNER
+===================================== */
+
+.settings-welcome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  padding: 24px 20px;
+  margin: 8px 0 25px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(125deg, #08203a, #174d70, #E75C26);
+  box-shadow: 0 8px 22px rgba(8, 32, 58, .18);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 85%;
+}
+
+.welcome-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.16);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.settings-welcome h2 {
+  margin: 13px 0 7px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.settings-welcome p {
+  margin: 0;
+  max-width: 330px;
+  color: rgba(255,255,255,.85);
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+.welcome-icon {
+  position: absolute;
+  right: 15px;
+  bottom: 5px;
+  font-size: 5rem;
+  color: rgba(255,255,255,.13);
+  transform: rotate(-12deg);
+}
+
+@media(max-width:360px) {
+  .settings-welcome {
+    padding: 20px 15px;
+  }
+
+  .settings-welcome h2 {
+    font-size: 1.15rem;
+  }
+  }
+
+  /* SETTINGS CARD INTERACTIONS */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.card:active {
+  transform: scale(.975);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.card .icon-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s ease;
+}
+
+.card:active .icon-wrap {
+  transform: scale(1.12) rotate(-5deg);
+}
+
+.card-title {
+  line-height: 1.4;
+}
+
+.card-sub {
+  line-height: 1.5;
+  }
+
+  /* PREMIUM FOOTER NAVIGATION */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 7px 8px;
+}
+
+.nav-link {
+  position: relative;
+  min-width: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .7rem;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.nav-link i {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+  transition: transform .25s ease;
+}
+
+.nav-link.active {
+  color: var(--primary);
+}
+
+.nav-link.active i {
+  transform: translateY(-3px);
+}
+
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 25px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--primary);
+}
+
+.nav-link:active {
+  transform: scale(.93);
+  }
+
+  /* HEADER THEME BUTTON */
+
+#theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+#theme-toggle:active {
+  transform: scale(.9);
+  background: rgba(255,255,255,.25);
+}
+
+  /* MOBILE RESPONSIVENESS */
+
+@media (max-width: 400px) {
+  .header {
+    padding: 13px 12px;
+  }
+
+  .logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+
+  .settings-welcome {
+    border-radius: 16px;
+  }
+
+  .theme-card,
+  .card {
+    border-radius: 14px;
+  }
+
+  .nav-link {
+    font-size: .65rem;
+  }
+
+  .nav-link i {
+    font-size: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+  /* =====================================
+   NOTIFICATION PREFERENCES
+===================================== */
+
+.notification-card {
+  padding: 16px;
+}
+
+.notification-options {
+  margin-top: 15px;
+}
+
+.notification-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.notification-option strong {
+  display: block;
+  color: var(--text);
+  font-size: .88rem;
+  margin-bottom: 4px;
+}
+
+.notification-option small {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+.notification-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 46px;
+  height: 25px;
+  border-radius: 20px;
+  background: #c7cdd5;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+
+.notification-toggle::before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  transition: transform .25s ease;
+}
+
+.notification-toggle:checked {
+  background: var(--primary);
+}
+
+.notification-toggle:checked::before {
+  transform: translateX(21px);
+}
+
+.notification-toggle:focus-visible {
+  outline: 3px solid rgba(231,92,38,.3);
+  outline-offset: 3px;
+}
+</style>
+<script>
+
+/* =====================================
+   KFGC MEDIA APP — SETTINGS SCRIPT
+   ===================================== */
+
+/* ---------- HELPERS ---------- */
+const body = document.body;
+const $ = id => document.getElementById(id);
+/* ---------- GLOBAL DARK MODE ---------- */
+const themeToggle = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+  document.body.classList.toggle("dark", theme === "dark");
+  localStorage.setItem("theme", theme);
+
+  if (themeToggle) {
+    themeToggle.innerHTML =
+      theme === "dark"
+        ? `<i class="fas fa-sun"></i>`
+        : `<i class="fas fa-moon"></i>`;
+    themeToggle.setAttribute("aria-pressed", theme === "dark");
+  }
+}
+
+/* Load saved theme */
+applyTheme(localStorage.getItem("theme") || "light");
+
+/* Toggle (only on pages that have the button) */
+themeToggle?.addEventListener("click", () => {
+  const isDark = document.documentElement.classList.contains("dark");
+  applyTheme(isDark ? "light" : "dark");
+});
+/* ---------- FONT SIZE ---------- */
+const sizeButtons = document.querySelectorAll(".size-btn");
+
+function setFontSize(size) {
+  body.classList.remove("font-sm", "font-md", "font-lg");
+  body.classList.add(`font-${size}`);
+
+  sizeButtons.forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.size === size);
+    btn.setAttribute("aria-pressed", btn.dataset.size === size);
+  });
+
+  localStorage.setItem("fontSize", size);
+}
+
+sizeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    setFontSize(btn.dataset.size);
+  });
+});
+(function () {
+  const fontSize = localStorage.getItem("fontSize") || "md";
+  document.body.classList.add(`font-${fontSize}`);
+})();
+/* Load saved font size */
+setFontSize(localStorage.getItem("fontSize") || "md");
+
+/* ---------- LIVE SERVICE CHECK ---------- */
+const liveBtn = $("live-check");
+const liveSub = $("live-sub");
+const liveBadge = $("live-badge");
+
+liveBtn?.addEventListener("click", () => {
+  liveSub.textContent = "Checking live service...";
+  liveBtn.disabled = true;
+
+  // Simulated check (replace with real API / YouTube live check)
+  setTimeout(() => {
+    const isLive = Math.random() > 0.5;
+
+    if (isLive) {
+      liveSub.textContent = "We are live now!";
+      liveBadge.style.display = "inline-block";
+    } else {
+      liveSub.textContent = "No live service detected";
+      liveBadge.style.display = "none";
+    }
+
+    liveBtn.disabled = false;
+  }, 1500);
+});
+
+/* ---------- MODAL SYSTEM ---------- */
+const backdrop = $("modal-backdrop");
+const modalTitle = $("modal-title");
+const modalContent = $("modal-content");
+const modalPrimary = $("modal-primary");
+
+let modalAction = null;
+
+function openModal(title, content, action = null, actionText = "OK") {
+  modalTitle.textContent = title;
+  modalContent.innerHTML = content;
+  modalPrimary.textContent = actionText;
+  modalAction = action;
+  backdrop.style.display = "flex";
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeModal() {
+  backdrop.style.display = "none";
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+function modalPrimaryAction() {
+  if (typeof modalAction === "function") modalAction();
+  closeModal();
+}
+
+/* ---------- ACTIONS ---------- */
+function openShare() {
+  const shareData = {
+    title: "KFGC Media App",
+    text: "Download the KFGC Media App and stay connected!",
+    url: https://prince-davidug.github.io/kfgc-media-app.
+  };
+
+  if (navigator.share) {
+    navigator.share(shareData);
+  } else {
+    openModal(
+      "Share App",
+      `<p>Copy this link:</p><p><strong>${location.origin}</strong></p>`
+    );
+  }
+}
+
+function rateApp() {
+  openModal(
+    "Rate App",
+    "<p>Your support helps us grow. Thank you for rating KFGC Media App ❤️</p>"
+  );
+}
+
+function openProfile() {
+  window.location.href = "profile.html";
+}
+
+function openChangePassword() {
+  openModal(
+    "Change Password",
+    "<p>Password change feature coming soon.</p>"
+  );
+</script>
+</body>
+</html>

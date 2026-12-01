@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sermons-KFGC MEDIA APP</title>
+    <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="sermons.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <a href="javascript:history.back()" class="back-button">← Back</a>
+    <div class="logo">
+        <img src="kfgc.jpg" alt="Church Logo">
+    </div>
+</header>
+
+<!-- Slider / FAQ Section -->
+<div class="slider-container" id="slider">
+
+    <!-- Slide 1 -->
+        <div class="slide">
+        <h1>Watch Our Latest Videos</h1>
+        <p>Stay connected with our church through our latest messages, worship sessions, and live streams.</p>
+        <a href="#" class="btn" onclick="toggleMoreDetails(event)">Scroll down 👇</a>
+
+
+
+            <!-- FEATURED SERMON -->
+<section class="featured-sermon">
+
+    <div class="featured-badge">
+        ★ FEATURED SERMON
+    </div>
+
+    <div class="featured-content">
+
+        <div class="featured-info">
+
+            <span class="featured-label">MESSAGE OF THE WEEK</span>
+
+            <h2>Sunday Service Sermon</h2>
+
+            <p>
+                Be inspired by the Word of God.
+                Grow spiritually through powerful teachings
+                and messages from Kirinda Full Gospel Church.
+            </p>
+
+            <div class="featured-meta">
+                <span>🎙️ Pastor</span>
+                <span>📅 2025</span>
+                <span>✝️ KFGC</span>
+            </div>
+
+            <button class="featured-watch"
+                onclick="playSermon('Y7wPDBjpPn8')">
+                ▶ Watch Sermon
+            </button>
+
+        </div>
+
+    </div>
+</section>
+        
+
+    <!-- RECENTLY UPLOADED SERMONS -->
+
+<section class="recent-sermons">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-subtitle">STAY CONNECTED</span>
+            <h2>Recently Uploaded</h2>
+            <p>Watch our latest messages and worship sessions.</p>
+        </div>
+
+        <a href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO"
+           target="_blank" class="view-channel">
+            View Channel →
+        </a>
+    </div>
+
+    <div id="recentlyUploadedList" class="recent-sermon-grid">
+
+        <p class="loading-sermons">
+            Loading latest sermons...
+        </p>
+
+    </div>
+
+</section>
+<!-- YouTube Player -->
+        <div class="youtube-container">
+            <iframe
+                id="youtubePlayer"
+                src="https://www.youtube.com/embed/Y7wPDBjpPn8"
+                title="KFGC Sermon"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- Sermons Controls -->
+        <div class="sermon-controls">
+            <input type="text" id="sermonSearch" placeholder="Search sermons..." onkeyup="filterSermons()" />
+            <select id="categoryFilter" onchange="filterSermons()">
+                <option value="all">All Sermons</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="pastor">Pastor</option>
+                <option value="guest">Guest Minister</option>
+            </select>
+        </div>
+
+        <!-- Sermon List -->
+        <div class="sermon-list" id="sermonList">
+
+            <div class="sermon-item" data-tags="faith pastor 2025"
+                 onclick="playSermon('Y7wPDBjpPn8')">
+                <img src="https://img.youtube.com/vi/Y7wPDBjpPn8/hqdefault.jpg">
+                <div>
+                    <strong>Sunday Service Sermon</strong>
+                    <small>Pastor • 2025</small>
+                </div>
+            </div>
+
+            <div class="sermon-item" data-tags="worship watunaaza church choir"
+                 onclick="playSermon('fCyk_a2bd0U')">
+                <img src="https://img.youtube.com/vi/fCyk_a2bd0U/hqdefault.jpg">
+                <div>
+                    <strong>Worship-Watunaaza</strong>
+                    <small>Church choir • 2025</small>
+                </div>
+            </div>
+
+            <div class="sermon-item" data-tags="holiness ev. kihumuro joseph guest 2025"
+                 onclick="playSermon('3GTqM_ZXS7A')">
+                <img src="https://img.youtube.com/vi/3GTqM_ZXS7A/hqdefault.jpg">
+                <div>
+                    <strong>Holiness.Ev kihumuro Joseph</strong>
+                    <small>Guest • 2025</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>
+        Follow us on 
+        <a href="https://whatsapp.com/channel/0029VaoQRhnHwXb9FX0Ub503">WhatsApp</a> |
+        <a href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO">YouTube</a> |
+        <a href="https://www.facebook.com/profile.php?id=61579066273777">Facebook</a> | 
+        <a href="https://t.me/+wJRnn7SQvehhZTFk">Telegram</a> |
+        <a href="https://www.tiktok.com/@kirindafullgospel">TikTok</a>
+    </p>
+    <p>&copy; 2026 KFGC MEDIA APP. All Rights Reserved.</p>
+</footer>
+<script>
+    /* =====================================
+   KFGC RECENTLY UPLOADED SERMONS
+===================================== */
+
+const KFGC_API_KEY = "AIzaSyBVLI4W8rPajJt-x-_Sd3L2fW3JSm6prE8";
+
+const KFGC_UPLOADS_PLAYLIST =
+    "UUbg2Da3jAPU13EZd6WyKjRw";
+
+
+async function loadRecentSermons() {
+
+    const container = document.getElementById(
+        "recentlyUploadedList"
+    );
+
+    if (!container) return;
+
+    if (KFGC_API_KEY === "YOUR_YOUTUBE_API_KEY") {
+
+        container.innerHTML =
+            '<p class="loading-sermons">YouTube API key has not been configured yet.</p>';
+
+        return;
+    }
+
+    container.innerHTML =
+        '<p class="loading-sermons">Loading latest sermons...</p>';
+
+    try {
+
+        const url =
+        `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${KFGC_UPLOADS_PLAYLIST}&maxResults=8&key=${KFGC_API_KEY}`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Unable to load YouTube videos.");
+        }
+
+        const data = await response.json();
+
+        if (!data.items || data.items.length === 0) {
+
+            container.innerHTML =
+                '<p class="loading-sermons">No videos found.</p>';
+
+            return;
+        }
+
+        container.innerHTML = "";
+
+        data.items.forEach(item => {
+
+            const video = item.snippet;
+
+            const videoId = video.resourceId.videoId;
+
+            const title = video.title;
+
+            const thumbnail =
+                video.thumbnails.maxres?.url ||
+                video.thumbnails.high?.url ||
+                video.thumbnails.medium?.url;
+
+            const date = new Date(
+                video.publishedAt
+            ).toLocaleDateString();
+
+            const card = document.createElement("div");
+
+            card.className = "recent-sermon-card";
+
+            card.innerHTML = `
+
+                <img src="${thumbnail}"
+                     alt="Sermon thumbnail"
+                     loading="lazy">
+
+                <div class="recent-sermon-info">
+
+                    <h3></h3>
+
+                    <small>Uploaded: ${date}</small>
+
+                    <span class="recent-play">
+                        ▶ Watch Video
+                    </span>
+
+                </div>
+
+            `;
+
+            card.querySelector("h3").textContent = title;
+
+            card.addEventListener("click", () => {
+
+                playSermon(videoId);
+
+                document.getElementById(
+                    "youtubePlayer"
+                ).scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            });
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        container.innerHTML =
+            '<p class="loading-sermons">Unable to load videos. Please try again later.</p>';
+
+    }
+
+}
+
+
+/* LOAD WHEN PAGE OPENS */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadRecentSermons
+);
+</script>
+<script src="sermons.js"></script>
+</body>
+    </html>
