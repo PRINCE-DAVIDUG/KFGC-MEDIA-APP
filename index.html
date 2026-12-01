@@ -14,7 +14,10 @@
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="theme.js" defer></script>
-<style>
+<script src="index.js" defer></script>
+    <link rel="stylesheet" href="index.css" />
+  
+  <style>
 
 /* =================================
    KFGC MEDIA APP
@@ -911,7 +914,124 @@ body.dark .home-about-card p {
 
     </div>
 
+<!-- =========================
+     KFGC FEATURED SLIDER
+========================= -->
 
+<div class="kfgc-slider-section">
+
+    <div class="kfgc-slider" id="kfgcSlider">
+
+        <!-- SLIDE 1 -->
+
+        <div class="kfgc-slide">
+
+            <img src="worship.jpg" alt="KFGC Worship">
+
+            <h2>Worship in God's Presence</h2>
+
+            <p>
+                Join Kirinda Full Gospel Church
+                as we worship, praise and glorify
+                the name of the Lord.
+            </p>
+
+            <button onclick="showPage('services')">
+                Explore Our Services
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- SLIDE 2 -->
+
+        <div class="kfgc-slide">
+
+            <img src="grow.jpg" alt="Spiritual Growth">
+
+            <h2>Grow in Faith & Community</h2>
+
+            <p>
+                Strengthen your faith, discover
+                God's purpose and grow together
+                with our church family.
+            </p>
+
+            <button onclick="showPage('discover')">
+                Discover More
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- SLIDE 3 -->
+
+        <div class="kfgc-slide">
+
+            <img src="bible.jpg" alt="Holy Bible">
+
+            <h2>Be Rooted in God's Word</h2>
+
+            <p>
+                Read the Holy Bible, study the
+                Scriptures and allow God's Word
+                to transform your life.
+            </p>
+
+            <button onclick="showPage('bible')">
+                Read the Bible
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- SLIDE 4 -->
+
+        <div class="kfgc-slide">
+
+            <img src="youths-ministry.jpg"
+                 alt="KFGC Youth Ministry">
+
+            <h2>Building a Stronger Generation</h2>
+
+            <p>
+                Discover fellowship, ministry
+                opportunities and activities
+                that strengthen our generation.
+            </p>
+
+            <button onclick="showPage('events')">
+                Explore Activities
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SLIDER CONTROLS -->
+
+    <div class="kfgc-slider-controls">
+
+        <button onclick="moveKFGCSlide(-1)"
+                aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="kfgc-slider-dots" id="kfgcSliderDots"></div>
+
+        <button onclick="moveKFGCSlide(1)"
+                aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+  </div>
     <!-- LIVE TV BANNER -->
 
     <div class="live-home-card"
