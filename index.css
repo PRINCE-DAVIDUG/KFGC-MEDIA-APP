@@ -1,0 +1,149 @@
+/* =========================
+   KFGC FEATURED SLIDER
+========================= */
+
+.kfgc-slider-section {
+    margin: 25px 0 35px;
+    overflow: hidden;
+}
+
+.kfgc-slider {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 5px 4% 15px;
+}
+
+.kfgc-slider::-webkit-scrollbar {
+    display: none;
+}
+
+.kfgc-slide {
+    flex: 0 0 92%;
+    max-width: 430px;
+    scroll-snap-align: center;
+    background: linear-gradient(
+        145deg,
+        #08203a,
+        #123d63
+    );
+    border-radius: 22px;
+    padding: 22px 18px 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 22px rgba(0,0,0,.15);
+    box-sizing: border-box;
+}
+
+.kfgc-slide img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.kfgc-slide h2 {
+    color: #e3b653;
+    font-size: 23px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.kfgc-slide p {
+    color: #edf2f7;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.kfgc-slide button {
+    background: #d9a441;
+    color: #08203a;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 20px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+/* SLIDER CONTROLS */
+
+.kfgc-slider-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 5px;
+}
+
+.kfgc-slider-controls > button {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    background: #d9a441;
+    color: #08203a;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.kfgc-slider-dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.kfgc-slider-dots span {
+    width: 8px;
+    height: 8px;
+    background: #aaa;
+    border-radius: 20px;
+    transition: .3s;
+}
+
+.kfgc-slider-dots span.active {
+    width: 23px;
+    background: #d9a441;
+}
+
+
+/* DARK THEME */
+
+body.dark .kfgc-slide {
+    background: linear-gradient(
+        145deg,
+        #071525,
+        #102b45
+    );
+}
+
+
+/* MOBILE */
+
+@media(max-width:400px) {
+
+    .kfgc-slide {
+        flex-basis: 94%;
+        padding: 17px 14px 22px;
+    }
+
+    .kfgc-slide img {
+        height: 165px;
+    }
+
+    .kfgc-slide h2 {
+        font-size: 20px;
+    }
+
+    .kfgc-slide p {
+        font-size: 13px;
+    }
+
+  }
