@@ -13,20 +13,7 @@
 
 </head>
 <body class="font-md"> <!-- default font size: medium -->
-
-  <!-- ========== HEADER ========== -->
-  <header class="header" role="banner" aria-label="Settings header">
-      <img class="logo" src="kfgc.jpg" alt="KFGC Logo (replace logo.png)" />
-    </div>
-
-    <div class="title">Settings</div>
-
-        <div class="header-actions">
-      <button id="theme-toggle" class="theme-btn" aria-pressed="false" title="Toggle dark mode">
-        <i class="fas fa-moon" aria-hidden="true"></i>
-      </button>
-         </div>
-  </header>
+  
 
   <!-- ========== MAIN CONTAINER ========== -->
   <main class="container" role="main">
@@ -160,11 +147,10 @@
       <i class="fas fa-check-circle selected-icon"></i>
     </button>
 
-    <button class="theme-option" data-theme-choice="dark">
-      <i class="fas fa-moon"></i>
-      <span>Dark</span>
-      <i class="fas fa-check-circle selected-icon"></i>
-    </button>
+    <button onclick="toggleTheme()"
+        aria-label="Change theme">
+            <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
 
     <button class="theme-option" data-theme-choice="system">
       <i class="fas fa-mobile-screen"></i>
@@ -254,25 +240,7 @@
     </div>
   </main>
 
-  <!-- ========== FOOTER NAV ========== -->
-  <nav class="footer" role="navigation" aria-label="Footer navigation">
-    <a class="nav-link" href="index.html" title="Home">
-      <i class="fa fa-house"></i>
-      <span>Home</span>
-    </a>
-    <a class="nav-link" href="events.html" title="Events">
-      <i class="fa fa-calendar-days"></i>
-      <span>Events</span>
-    </a>
-    <a class="nav-link" href="sermons.html" title="Live">
-      <i class="fa fa-circle-play"></i>
-      <span>Live</span>
-    </a>
-    <a class="nav-link active" href="settings.html" title="Settings">
-      <i class="fa fa-gear"></i>
-      <span>Settings</span>
-    </a>
-  </nav>
+  
 
   <!-- ========== MODALS (hidden by default) ========== -->
   <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
@@ -1000,78 +968,6 @@ body.dark .btn.ghost {
 .card-sub {
   line-height: 1.5;
   }
-
-  /* PREMIUM FOOTER NAVIGATION */
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  padding: 7px 8px;
-}
-
-.nav-link {
-  position: relative;
-  min-width: 55px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font-size: .7rem;
-  text-decoration: none;
-  transition: color .25s ease;
-}
-
-.nav-link i {
-  font-size: 1.2rem;
-  margin-bottom: 4px;
-  transition: transform .25s ease;
-}
-
-.nav-link.active {
-  color: var(--primary);
-}
-
-.nav-link.active i {
-  transform: translateY(-3px);
-}
-
-.nav-link.active::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  width: 25px;
-  height: 3px;
-  border-radius: 5px;
-  background: var(--primary);
-}
-
-.nav-link:active {
-  transform: scale(.93);
-  }
-
-  /* HEADER THEME BUTTON */
-
-#theme-toggle {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,.25);
-  border-radius: 12px;
-  background: rgba(255,255,255,.12);
-  color: #fff;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-#theme-toggle:active {
-  transform: scale(.9);
-  background: rgba(255,255,255,.25);
-}
 
   /* MOBILE RESPONSIVENESS */
 
