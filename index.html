@@ -1,20 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KFGC Media App — Kirinda Full Gospel Church, Nyendo-Masaka City Uganda</title>
+  <script type="module" src="auth-guard.js"></script>
+<script type="module" src="bible.js"></script>
+<script type="module" src="notification.js"></script>
+  <!-- SEO -->
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://kirindafullgospelchurchnyendo-rgb.github.io/kfgc-media-app/">
+  <meta name="description" content="Kirinda Full Gospel Church — sermons, events, prayer requests, and community resources.">
+<meta name="mobile-web-app-capable" content="yes">
+  <!-- Open Graph -->
+  <meta property="og:title" content="KFGC Media App — Kirinda Full Gospel Church">
+  <meta property="og:description" content="Sermons, live services, events, and community updates from Kirinda Full Gospel Church.">
+  <meta property="og:image" content="https://kirindafullgospelchurchnyendo-rgb.github.io/kfgc-media-app/share.jpg">
+  <meta property="og:url" content="https://kirindafullgospelchurchnyendo-rgb.github.io/kfgc-media-app/">
+  <meta property="og:type" content="website">
 
-<title>KFGC Media App</title>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KFGC Media App — Kirinda Full Gospel Church">
+  <meta name="twitter:description" content="Sermons, live services, events, and community updates.">
+  <meta name="twitter:image" content="https://kirindafullgospelchurchnyendo-rgb.github.io/kfgc-media-app/share.jpg">
 
-<meta name="theme-color" content="#081d36">
-<meta name="description" content="Kirinda Full Gospel Church Media App">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Church",
+    "name": "Kirinda Full Gospel Church",
+    "url": "https://prince-davidug.github.io/kfgc-media-app./",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nyendo",
+      "addressRegion": "Masaka",
+      "addressCountry": "UG"
+    }
+  }
+  </script>
 
-<link rel="icon" href="favicon.ico">
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="KFGC Media App">
+  <meta name="theme-color" content="#08203a">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <script src="index.js" defer></script>
-    <link rel="stylesheet" href="index.css" />
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sty.css">
+<link rel="stylesheet" href="profile.css">
+
+  <script src="theme.js" defer></script>
+  <!-- Dark Mode Toggle & Initial Load -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0e1624');
+      }
+
+      // Dark mode toggle
+      const toggleBtn = document.getElementById('theme-toggle');
+      toggleBtn?.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', isDark ? '#0e1624' : '#08203a');
+      });
+    });
+  </script>
+    <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register("./sw.js");
+
+      console.log(
+        "KFGC Service Worker registered:",
+        registration.scope
+      );
+
+    } catch (error) {
+      console.error(
+        "KFGC Service Worker registration failed:",
+        error
+      );
+    }
+  });
+}
+</script>
 </head>
 
 <body>
@@ -30,12 +115,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
             <h2>KFGC MEDIA APP</h2>
             <small>KIRINDA FULL GOSPEL CHURCH</small>
         </div>
-        <div class="header-account">
-        <a href="profile.html" class="header-profile-link" aria-label="Open profile">
-          <img id="headerDp" src="user.jpg" alt="" class="header-avatar">
-        </a>
-        <span id="headerName" class="header-name">Member</span>
-    </div>
     </div>
 
     <div class="header-actions">
