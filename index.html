@@ -84,38 +84,63 @@ if ("serviceWorker" in navigator) {
 
 <body>
 
-<!-- HEADER -->
+<!-- =========================
+     KFGC PREMIUM HEADER
+========================= -->
 
 <header class="app-header">
 
-    <div class="brand">
-        <img src="kfgc.jpg" alt="KFGC Logo">
-        <div>
-          <span class="brand-text">KFGC <strong>MEDIA APP</strong><small>Worship · Connect · Grow</small></span>
-           <small>KIRINDA FULL GOSPEL CHURCH</small>
-         </div>
-      
-    </div>
-</div>
+    <div class="header-brand">
 
-  
+        <div class="header-logo">
+            <img src="kfgc.jpg" alt="KFGC Logo">
+        </div>
+
+        <div class="header-brand-info">
+
+            <h2>
+                KFGC <span>MEDIA APP</span>
+            </h2>
+
+            <p class="header-tagline">
+                Worship <i></i> Connect <i></i> Grow
+            </p>
+
+            <p class="church-name">
+                KIRINDA FULL GOSPEL CHURCH
+            </p>
+
+        </div>
+
+    </div>
+
+
     <div class="header-actions">
 
-        <button onclick="showPage('notifications')"
-        aria-label="Notifications">
+        <button
+            class="header-icon-btn notification-btn"
+            onclick="showPage('notifications')"
+            aria-label="Notifications">
+
             <i class="fas fa-bell"></i>
+
+            <span class="notification-dot"></span>
+
         </button>
 
-        <button onclick="toggleTheme()"
-        aria-label="Change theme">
+
+        <button
+            class="header-icon-btn"
+            onclick="toggleTheme()"
+            aria-label="Change theme">
+
             <i class="fas fa-moon" id="themeIcon"></i>
+
         </button>
 
     </div>
 
 </header>
-
-
 <main class="app-container">
 <!-- ================= HOME ================= -->
 
