@@ -7,30 +7,10 @@
   <title>My Profile — KFGC MEDIA APP</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+
   <link rel="stylesheet" href="profile.css">
-<script src="script.js" defer></script>
-<script src="theme.js" defer></script>
+
 </head>
-<body class="profile-page">
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="index.html" class="brand" aria-label="KFGC Media App home">
-        <img src="kfgc.jpg" alt="KFGC Media App logo" class="logo">
-        <span class="brand-text">KFGC <strong>MEDIA APP</strong><small>Worship · Connect · Grow</small></span>
-      </a>
-
-  
-
-      <div class="header-account">
-        <a href="profile.html" class="header-profile-link" aria-label="Open profile">
-          <img id="headerDp" src="user.jpg" alt="" class="header-avatar">
-        </a>
-        <span id="headerName" class="header-name">Member</span>
-        <button id="logoutBtn" class="logout-button" type="button"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></button>
-      </div>
-    </div>
-  </header>
 
   <main class="profile-main">
     <section class="profile-hero" aria-labelledby="profileDisplayName">
@@ -45,6 +25,9 @@
           <h1 id="profileDisplayName">Welcome, Member</h1>
           <p class="hero-subtitle"><i class="fa-solid fa-location-dot"></i> Kirinda Full Gospel Church · Nyendo, Masaka</p>
           <a href="#edit-profile" class="hero-edit-link"><i class="fa-solid fa-pen"></i> Edit profile</a>
+       
+          <button id="logoutBtn" class="logout-button" type="button"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></button>
+   
         </div>
         <div class="hero-badge"><i class="fa-solid fa-heart"></i><span>Worship<br>Connect<br>Grow</span></div>
       </div>
@@ -161,25 +144,7 @@
       </aside>
     </div>
   </main>
-
-  <footer class="site-footer profile-footer">
-    <div class="footer-inner">
-           <div class="footer-center">
-        <p>Follow KFGC</p>
-        <nav class="social" aria-label="KFGC social media">
-          <a href="https://whatsapp.com/channel/0029VaoQRhnHwXb9FX0Ub503" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="whatsapp.jpg" alt=""></a>
-          <a href="https://www.youtube.com/@KIRINDAFULLGOSPELCHURCHNYENDO" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="youtube-icon.png" alt=""></a>
-          <a href="https://www.tiktok.com/@kirindafullgospel" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="tiktok.png" alt=""></a>
-          <a href="https://www.facebook.com/profile.php?id=61579066273777" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="facebook.png" alt=""></a>
-          <a href="https://t.me/+wJRnn7SQvehhZTFk" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="telegram.jpg" alt=""></a>
-          <a href="https://kirindafullgospelchurchnyendo-rgb.github.io/kfgc-media-app/" target="_blank" rel="noopener noreferrer" aria-label="KFGC app"><img src="share.jpg" alt=""></a>
-          <a href="https://maps.app.goo.gl/v8nPT1WvCGwSKiQF9" target="_blank" rel="noopener noreferrer" aria-label="Church location"><img src="location.jpg" alt=""></a>
-        </nav>
-      </div>
-      <p class="footer-copyright">&copy; 2026 KFGC MEDIA APP. All Rights Reserved.</p>
-    </div>
-  </footer>
-
+  
   <script type="module" src="firebase.js"></script>
   <script type="module" src="auth-guard.js"></script>
   <script type="module" src="header.js"></script>
