@@ -143,6 +143,124 @@ body {
     white-space: nowrap;
 }
 
+/* =========================
+   KFGC PREMIUM HEADER
+========================= */
+
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 18px;
+
+    background: #08203a !important;
+    color: #ffffff;
+
+    border-bottom: 2px solid #d9a441;
+
+    box-shadow: 0 4px 18px rgba(0,0,0,.18);
+}
+
+
+/* BRAND */
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+}
+
+
+/* LOGO */
+
+.header-logo {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+
+    border-radius: 50%;
+    padding: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #f5d58a,
+        #d9a441
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 0 12px rgba(217,164,65,.3);
+}
+
+.header-logo img {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 2px solid #08203a;
+}
+
+
+/* BRAND TEXT */
+
+.header-brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.header-brand-info h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.header-brand-info h2 span {
+    color: #e5b956;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.header-tagline {
+    font-size: 10px;
+    color: #e4eaf0;
+    letter-spacing: .5px;
+}
+
+.header-tagline i {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 4px 2px;
+
+    background: #d9a441;
+    border-radius: 50%;
+}
+
+.church-name {
+    font-size: 8px;
+    color: #d9a441;
+    font-weight: 700;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
 
 /* HEADER ACTIONS */
 
@@ -207,6 +325,48 @@ body {
 body.dark .app-header,
 body.light .app-header,
 body.navy .app-header {
+    background: #08203a !important;
+    color: #ffffff !important;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width:380px) {
+
+    .app-header {
+        padding: 0 11px;
+        height: 76px;
+    }
+
+    .header-logo {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+    }
+
+    .header-brand-info h2 {
+        font-size: 16px;
+    }
+
+    .header-brand-info h2 span {
+        font-size: 11px;
+    }
+
+    .church-name {
+        font-size: 7px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .header-icon-btn {
+        width: 35px;
+        height: 35px;
+    }
+
+}
     background: #08203a !important;
     color: #ffffff !important;
 }
