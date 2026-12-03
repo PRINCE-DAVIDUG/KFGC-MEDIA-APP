@@ -318,7 +318,41 @@ body {
 
     border-radius: 50%;
 }
+/* HEADER PROFILE */
 
+.header-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    padding: 2px;
+    border: 2px solid #d9a441;
+    overflow: hidden;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.header-profile-link:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 10px rgba(217, 164, 65, 0.5);
+}
+
+.header-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    background: #fff;
+}
 
 /* KEEP HEADER NAVY IN ALL THEMES */
 
