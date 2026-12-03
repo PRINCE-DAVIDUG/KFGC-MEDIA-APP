@@ -143,7 +143,33 @@
         <span><i class="fas fa-camera"></i> KFGC MEDIA HOUSE</span>
         <span>Moments of Grace ❤️</span>
     </div>
+    <button class="view-album-btn" onclick="openChurchGallery()">
+    <i class="fas fa-images"></i>
+    View All Church Photos
+    <i class="fas fa-arrow-right"></i>
+    </button>
 </section>
+    <!-- CHURCH PHOTO GALLERY -->
+<div id="churchGalleryModal" class="church-gallery-modal">
+
+    <div class="gallery-header">
+        <div>
+            <h2>KFGC Photo Gallery</h2>
+            <p>Moments of God's goodness</p>
+        </div>
+
+        <button onclick="closeChurchGallery()" aria-label="Close gallery">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <iframe
+        src="https://drive.google.com/embeddedfolderview?id=1N92GfcmFMZI4lcVlcg4t5h354rACCI1K#grid"
+        title="KFGC Church Photo Gallery"
+        loading="lazy">
+    </iframe>
+
+</div>
     <!-- About Us -->
     <section class="about-us">
         <h1>About Us</h1>
@@ -926,7 +952,84 @@ body.dark .album-footer span:first-child {
         font-size: 22px;
     }
         }
+/* VIEW ALL PHOTOS BUTTON */
 
+.view-album-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: #08203a;
+    color: #f4c46b;
+
+    border: 1px solid #d9a441;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* GALLERY WINDOW */
+
+.church-gallery-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    background: #07182b;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.church-gallery-modal.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    padding: 10px 0 15px;
+}
+
+.gallery-header h2 {
+    color: #f4c46b;
+    margin: 0 0 5px;
+}
+
+.gallery-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.gallery-header button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d9a441;
+    border-radius: 50%;
+    background: transparent;
+    color: #f4c46b;
+    font-size: 20px;
+}
+
+.church-gallery-modal iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    border-radius: 12px;
+    background: white;
+        }
         /* FIX: REMOVE EXCESS SPACE AFTER HERO SLIDER */
 
 .hero {
@@ -1105,6 +1208,20 @@ document.addEventListener("DOMContentLoaded", function () {
     startSlider();
 
 });
+
+            function openChurchGallery() {
+    document.getElementById("churchGalleryModal")
+        .classList.add("open");
+
+    document.body.style.overflow = "hidden";
+}
+
+function closeChurchGallery() {
+    document.getElementById("churchGalleryModal")
+        .classList.remove("open");
+
+    document.body.style.overflow = "";
+                            }
 </script>
 
 </body>
