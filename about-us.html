@@ -595,7 +595,226 @@ body.dark .slide h2 {
         margin-right: 12px;
         padding: 1.5rem 1rem;
     }
+        }      
+        /* SLIDER NAVIGATION DOTS */
+
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
 }
-  </style>
+
+.slider-dot {
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 20px;
+    background: #b8bec8;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.slider-dot.active {
+    width: 25px;
+    background: #d9a441;
+}
+
+/* PREVIOUS AND NEXT BUTTONS */
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+
+    background: rgba(8,32,58,0.65);
+    color: white;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background: #d9a441;
+    color: #08203a;
+}
+
+.slider-prev {
+    left: 12px;
+}
+
+.slider-next {
+    right: 12px;
+        }
+        </style>
+        <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slider = document.querySelector(".slides");
+
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll(".slide");
+
+    if (slides.length === 0) return;
+
+    let currentSlide = 0;
+    let slideInterval;
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    // CREATE NAVIGATION DOTS
+    const dotsContainer = document.createElement("div");
+    dotsContainer.className = "slider-dots";
+
+    slides.forEach((slide, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.className = "slider-dot";
+        dot.setAttribute("aria-label", "Go to slide " + (index + 1));
+
+        dot.addEventListener("click", function () {
+            showSlide(index);
+            restartSlider();
+        });
+
+        dotsContainer.appendChild(dot);
+
+    });
+
+    slider.parentElement.appendChild(dotsContainer);
+
+    const dots = dotsContainer.querySelectorAll(".slider-dot");
+
+    // CREATE PREVIOUS AND NEXT BUTTONS
+    const prevBtn = document.createElement("button");
+    prevBtn.className = "slider-arrow slider-prev";
+    prevBtn.innerHTML = "&#10094;";
+    prevBtn.setAttribute("aria-label", "Previous slide");
+
+    const nextBtn = document.createElement("button");
+    nextBtn.className = "slider-arrow slider-next";
+    nextBtn.innerHTML = "&#10095;";
+    nextBtn.setAttribute("aria-label", "Next slide");
+
+    slider.parentElement.appendChild(prevBtn);
+    slider.parentElement.appendChild(nextBtn);
+
+    // DISPLAY SLIDE
+    function showSlide(index) {
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+
+            slide.classList.toggle("active", i === currentSlide);
+
+        });
+
+        dots.forEach((dot, i) => {
+
+            dot.classList.toggle("active", i === currentSlide);
+
+        });
+
+    }
+
+    // NEXT SLIDE
+    function nextSlide() {
+        showSlide(currentSlide + 1);
+    }
+
+    // PREVIOUS SLIDE
+    function previousSlide() {
+        showSlide(currentSlide - 1);
+    }
+
+    // AUTOMATIC SLIDER
+    function startSlider() {
+
+        clearInterval(slideInterval);
+
+        slideInterval = setInterval(function () {
+            nextSlide();
+        }, 5000);
+
+    }
+
+    function restartSlider() {
+        startSlider();
+    }
+
+    // BUTTON EVENTS
+    nextBtn.addEventListener("click", function () {
+        nextSlide();
+        restartSlider();
+    });
+
+    prevBtn.addEventListener("click", function () {
+        previousSlide();
+        restartSlider();
+    });
+
+    // TOUCH SWIPE SUPPORT
+    slider.addEventListener("touchstart", function (e) {
+
+        touchStartX = e.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+    slider.addEventListener("touchend", function (e) {
+
+        touchEndX = e.changedTouches[0].screenX;
+
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) > 50) {
+
+            if (difference > 0) {
+                nextSlide();
+            } else {
+                previousSlide();
+            }
+
+            restartSlider();
+
+        }
+
+    }, { passive: true });
+
+    // PAUSE WHEN TAB IS NOT VISIBLE
+    document.addEventListener("visibilitychange", function () {
+
+        if (document.hidden) {
+            clearInterval(slideInterval);
+        } else {
+            startSlider();
+        }
+
+    });
+
+    // START SLIDER
+    showSlide(0);
+    startSlider();
+
+});
+</script>
+
 </body>
             </html>
