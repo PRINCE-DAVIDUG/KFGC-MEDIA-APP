@@ -120,7 +120,7 @@ body {
 .header-brand-info h2 {
     font-size: 19px;
     font-weight: 800;
-    color: #ffffff;
+    color: #08203a;
     letter-spacing: .5px;
     white-space: nowrap;
 }
@@ -149,7 +149,7 @@ body {
 
 .church-name {
     font-size: 8px;
-    color: #d9a441;
+    color: pink;
     font-weight: 700;
     letter-spacing: .7px;
     white-space: nowrap;
