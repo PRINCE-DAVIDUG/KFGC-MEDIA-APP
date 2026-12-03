@@ -1414,3 +1414,89 @@ body.dark .social-card span {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+
+/* =================================
+   KFGC DISCOVER SECTION — DARK THEME
+================================= */
+
+body.dark .section-heading h2 {
+    color: #ffffff !important;
+}
+
+body.dark .section-heading p {
+    color: #b8c6d6 !important;
+}
+
+body.dark .section-heading span {
+    color: #f4c46b !important;
+}
+
+/* Feature cards */
+
+body.dark .feature-card {
+    background: #102a43 !important;
+    border: 1px solid #29445e;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.dark .feature-info {
+    background: #102a43 !important;
+}
+
+body.dark .feature-info h3 {
+    color: #ffffff !important;
+}
+
+body.dark .feature-info p {
+    color: #c3cfdd !important;
+    line-height: 1.6;
+}
+
+body.dark .feature-info button {
+    background: #d9a441 !important;
+    color: #08203a !important;
+    border: 1px solid #f4c46b;
+    font-weight: 700;
+}
+
+body.dark .feature-info button:hover {
+    background: #f4c46b !important;
+}
+
+/* About Church card */
+
+body.dark .home-about-card {
+    background: linear-gradient(135deg, #0a1a2d, #123653) !important;
+    border: 1px solid #d9a441;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark .home-about-card span {
+    color: #f4c46b !important;
+}
+
+body.dark .home-about-card h2 {
+    color: #ffffff !important;
+}
+
+body.dark .home-about-card p {
+    color: #c5d1df !important;
+    line-height: 1.7;
+}
+
+body.dark .home-about-card button {
+    background: #d9a441 !important;
+    color: #08203a !important;
+    border: none;
+    font-weight: 700;
+}
+
+body.dark .home-about-card button:hover {
+    background: #f4c46b !important;
+}
+
+body.dark .home-about-card > i {
+    color: #d9a441 !important;
+    opacity: 0.85;
+}
