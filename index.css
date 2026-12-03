@@ -436,7 +436,9 @@ html.dark .app-header {
 }
 
 /* MAIN CONTENT */
-
+main {
+    padding-top: 95px;
+   }
 .app-container {
     max-width: 1000px;
     margin: auto;
