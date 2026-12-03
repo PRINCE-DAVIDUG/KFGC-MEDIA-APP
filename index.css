@@ -1500,3 +1500,18 @@ body.dark .home-about-card > i {
     color: #d9a441 !important;
     opacity: 0.85;
 }
+
+/* Prevent content from hiding behind fixed header */
+
+body {
+    padding-top: 85px;
+}
+
+/* Keep the header fixed */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
