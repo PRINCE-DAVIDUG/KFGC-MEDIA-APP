@@ -103,22 +103,7 @@ if ("serviceWorker" in navigator) {
   </div>
 
   <div class="header-actions">
-
-    <!-- Notifications -->
-    <button class="header-icon-btn"
-            onclick="showPage('notifications')"
-            aria-label="Notifications">
-      <i class="fas fa-bell"></i>
-    </button>
-
-    <!-- Theme -->
-    <button class="header-icon-btn"
-            onclick="toggleTheme()"
-            aria-label="Change theme">
-      <i class="fas fa-moon" id="themeIcon"></i>
-    </button>
-
-    <!-- Profile -->
+      <!-- Profile -->
     <div class="header-account">
       <a href="profile.html"
          class="header-profile-link"
@@ -129,7 +114,12 @@ if ("serviceWorker" in navigator) {
              class="header-avatar">
       </a>
     </div>
-
+<!-- Theme -->
+    <button class="header-icon-btn"
+            onclick="toggleTheme()"
+            aria-label="Change theme">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
   </div>
 
 </header>
