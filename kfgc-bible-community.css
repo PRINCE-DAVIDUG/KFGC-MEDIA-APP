@@ -1,0 +1,623 @@
+/* =========================================
+   KFGC BIBLE COMMUNITY
+   MODERN LIGHT & DARK THEME
+========================================= */
+
+/* THEME VARIABLES */
+
+:root {
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #f0f3f7;
+    --text: #10243a;
+    --muted: #718096;
+    --navy: #08203a;
+    --gold: #d9a441;
+    --border: #e2e8f0;
+    --shadow: 0 5px 20px rgba(0,0,0,0.05);
+    --input-bg: #ffffff;
+}
+
+html[data-theme="dark"] {
+    --bg: #071729;
+    --surface: #142b40;
+    --surface-2: #19364f;
+    --text: #ffffff;
+    --muted: #b7c4d3;
+    --navy: #08203a;
+    --gold: #e5ae45;
+    --border: #29435c;
+    --shadow: 0 5px 20px rgba(0,0,0,0.15);
+    --input-bg: #10243a;
+}
+
+/* GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MAIN APP */
+
+.app {
+    width: 100%;
+    max-width: 850px;
+    min-height: 100vh;
+    margin: auto;
+    background: var(--bg);
+    padding-bottom: 100px;
+}
+
+/* HEADER */
+
+.topbar {
+    background: var(--surface);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 850;
+    color: var(--text);
+    letter-spacing: -0.5px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.underline {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* HOME PAGE */
+
+#homePage {
+    padding: 22px 18px 30px;
+}
+
+.welcome {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 22px;
+}
+
+/* VERSE CARD */
+
+.verse-card {
+    background: linear-gradient(135deg, #08203a, #153c5b);
+    color: white;
+    border-radius: 22px;
+    padding: 25px 22px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow);
+}
+
+.verse-label {
+    color: #e5ae45;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.reference {
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #e5ae45;
+}
+
+.verse-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #ffffff;
+}
+
+/* VERSE ACTIONS */
+
+.verse-actions-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 17px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.verse-actions-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--text);
+}
+
+.verse-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+}
+
+.action {
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 8px;
+    color: var(--text);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+}
+
+.action .symbol {
+    font-size: 21px;
+    color: var(--gold);
+}
+
+.action.active {
+    background: rgba(217,164,65,0.15);
+    color: var(--gold);
+}
+
+/* CONTENT CARDS */
+
+.content-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+    color: var(--text);
+}
+
+.content-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+}
+
+.card-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 7px 11px;
+    background: rgba(217,164,65,0.13);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 20px;
+    margin-bottom: 11px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.card-title {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.duration {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.thumb {
+    width: 100px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* INNER PAGES */
+
+#prayerPage, #devotionPage, #planPage, #biblePage,
+#plansPage, #newPlanPage {
+    padding: 24px 18px 35px !important;
+    color: var(--text);
+}
+
+#prayerPage h1, #devotionPage h1, #planPage h1,
+#biblePage h2, #plansPage h2, #newPlanPage h2 {
+    color: var(--text) !important;
+}
+
+#prayerPage p, #devotionPage p, #planPage p,
+#biblePage p, #plansPage p, #newPlanPage p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#prayerPage img, #devotionPage img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 15px 0;
+}
+
+#prayerPage h3, #devotionPage h3 {
+    color: var(--gold) !important;
+    margin-top: 24px;
+}
+
+/* PLAN PROGRESS */
+
+#planPage > div > div[style*="background:#08203a"] {
+    background: var(--navy) !important;
+    color: white !important;
+    border: 1px solid var(--border);
+}
+
+#planDay, #planProgressText {
+    color: white !important;
+}
+
+/* BIBLE READER INPUTS */
+
+#biblePage input, #biblePage select, #biblePage textarea,
+#plansPage input, #plansPage select, #plansPage textarea {
+    background: var(--input-bg) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+    outline: none;
+}
+
+#biblePage input:focus, #biblePage select:focus,
+#biblePage textarea:focus, #plansPage input:focus,
+#plansPage select:focus, #plansPage textarea:focus {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 3px rgba(217,164,65,0.12);
+}
+
+#biblePage input::placeholder, #plansPage input::placeholder,
+#biblePage textarea::placeholder, #plansPage textarea::placeholder {
+    color: var(--muted);
+}
+
+/* SCRIPTURE */
+
+#heading {
+    color: var(--text) !important;
+    margin-bottom: 12px;
+}
+
+#content {
+    color: var(--text);
+    font-size: 16px;
+    line-height: 2;
+}
+
+#status, #audioStatus {
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+/* BUTTONS */
+
+#biblePage button, #prayerPage button, #devotionPage button,
+#planPage button, #plansPage button, #newPlanPage button {
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-weight: 750;
+}
+
+#biblePage button, #newPlanPage button {
+    background: var(--navy);
+    color: white;
+}
+
+#biblePage button:hover, #newPlanPage button:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+#planPage button, #devotionPage button {
+    background: var(--navy);
+    color: white;
+}
+
+#planPage button:hover, #devotionPage button:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* BACK BUTTONS */
+
+#prayerPage > button, #devotionPage > button,
+#planPage > button, #newPlanPage > div > button {
+    background: var(--surface-2) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* SAVED NOTES AND PLANS */
+
+.plan-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 15px 0;
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.plan-card h3 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.plan-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.plan-card button {
+    background: var(--navy);
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 850px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    z-index: 2000;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.04);
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.nav-icon {
+    font-size: 23px;
+}
+
+.nav-item.active {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.nav-item.active .nav-icon {
+    transform: scale(1.1);
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 3000;
+    transition: 0.3s ease;
+    max-width: 90%;
+    text-align: center;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* DARK THEME REFINEMENTS */
+
+html[data-theme="dark"] .topbar {
+    background: #08203a;
+    border-color: #29435c;
+}
+
+html[data-theme="dark"] .brand {
+    color: white;
+}
+
+html[data-theme="dark"] .bottom-nav {
+    background: #08203a;
+    border-color: #29435c;
+}
+
+html[data-theme="dark"] .nav-item {
+    color: #b7c4d3;
+}
+
+html[data-theme="dark"] .nav-item.active {
+    color: #e5ae45;
+}
+
+html[data-theme="dark"] .content-card {
+    background: #142b40;
+    border-color: #29435c;
+}
+
+html[data-theme="dark"] .verse-actions-card {
+    background: #142b40;
+    border-color: #29435c;
+}
+
+html[data-theme="dark"] .action {
+    background: #19364f;
+    color: white;
+}
+
+html[data-theme="dark"] .plan-card {
+    background: #142b40;
+    border-color: #29435c;
+}
+
+html[data-theme="dark"] .plan-card h3 {
+    color: white;
+}
+
+html[data-theme="dark"] #content {
+    color: white;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    .app {
+        padding-bottom: 100px;
+    }
+
+    #homePage {
+        padding: 20px 15px 30px;
+    }
+
+    .welcome {
+        font-size: 21px;
+    }
+
+    .verse-card {
+        padding: 22px 18px;
+    }
+
+    .verse-text {
+        font-size: 16px;
+    }
+
+    .content-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .thumb {
+        width: 90px;
+        height: 100px;
+    }
+
+    .card-title {
+        font-size: 15px;
+    }
+
+    .bottom-nav {
+        padding-left: 3px;
+        padding-right: 3px;
+    }
+
+    .nav-item {
+        font-size: 11px;
+    }
+
+    .nav-icon {
+        font-size: 21px;
+    }
+
+    #prayerPage, #devotionPage, #planPage,
+    #biblePage, #plansPage, #newPlanPage {
+        padding: 20px 15px 35px !important;
+    }
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 350px) {
+    .thumb {
+        width: 75px;
+        height: 85px;
+    }
+
+    .verse-actions {
+        gap: 4px;
+    }
+
+    .action {
+        font-size: 10px;
+        padding: 9px 4px;
+    }
+
+    .nav-icon {
+        font-size: 19px;
+    }
+}
