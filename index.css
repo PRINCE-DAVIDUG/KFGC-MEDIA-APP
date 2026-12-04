@@ -1779,3 +1779,21 @@ body {
     width: 100%;
     z-index: 1000;
 }
+/* SERMONS PAGE CONTAINER */
+
+#sermons iframe,
+#sermonsFrame {
+    width: 100% !important;
+    height: calc(100vh - 150px) !important;
+    min-height: 700px;
+    border: none;
+    display: block;
+    overflow: auto;
+}
+
+#sermons {
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    overflow-x: hidden;
+   }
