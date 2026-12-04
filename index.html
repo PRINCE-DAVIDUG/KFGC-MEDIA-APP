@@ -742,83 +742,14 @@ if ("serviceWorker" in navigator) {
     <iframe
         src="sermons.html"
         title="KFGC Sermons"
-        style="
-            width:100%;
-            min-height:1200px.discover-search {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--card-bg, #fff);
-    padding: 14px 18px;
-    border-radius: 14px;
-    margin: 20px 0;
-    border: 1px solid #ddd;
-}
-
-.discover-search input {
-    border: none;
-    outline: none;
-    width: 100%;
-    background: transparent;
-    font-size: 15px;
-    color: inherit;
-}
-
-.discover-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.discover-card {
-    background: var(--card-bg, #fff);
-    padding: 20px 14px;
-    border-radius: 18px;
-    border: 1px solid rgba(128,128,128,.15);
-    box-shadow: 0 4px 15px rgba(0,0,0,.05);
-}
-
-.discover-card > i {
-    font-size: 27px;
-    color: #d9a441;
-    margin-bottom: 12px;
-}
-
-.discover-card h3 {
-    font-size: 16px;
-    margin: 8px 0;
-}
-
-.discover-card p {
-    font-size: 12px;
-    line-height: 1.5;
-    opacity: .75;
-    min-height: 38px;
-}
-
-.discover-card button {
-    width: 100%;
-    border: none;
-    background: #08203a;
-    color: white;
-    padding: 10px;
-    border-radius: 9px;
-    margin-top: 10px;
-    font-weight: 600;
-}
-
-@media(max-width:350px) {
-    .discover-grid {
-        grid-template-columns: 1fr;
-    }
-}
-            border:none;
-            display:block;
-            background:transparent;
-        ">
+        class="sermons-frame"
+        loading="lazy">
     </iframe>
 
 </section>
+  
+    border: none;
+    
 
 
 <!-- LIVE TV -->
