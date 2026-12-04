@@ -1640,24 +1640,35 @@ body.dark .home-about-card > i {
 }
 
 /* =====================================
-   DARK THEME
+/* =====================================
+   KFGC DISCOVER — PREMIUM DARK THEME
 ===================================== */
 
 [data-theme="dark"] #discover {
-    color: #f1f5f9;
+    background: #071729;
+    color: #ffffff;
 }
+
+/* PAGE TITLE */
 
 [data-theme="dark"] #discover .page-title {
     color: #ffffff;
 }
 
 [data-theme="dark"] #discover .page-description {
-    color: #aab6c5;
+    color: #aebdce;
 }
 
+/* SEARCH */
+
 [data-theme="dark"] #discover .discover-search {
-    background: #14263d;
-    border-color: #263c55;
+    background: #142b40;
+    border: 1px solid #29435c;
+    border-radius: 18px;
+}
+
+[data-theme="dark"] #discover .discover-search i {
+    color: #e5ae45;
 }
 
 [data-theme="dark"] #discover .discover-search input {
@@ -1665,74 +1676,95 @@ body.dark .home-about-card > i {
 }
 
 [data-theme="dark"] #discover .discover-search input::placeholder {
-    color: #8999ad;
+    color: #aab8c8;
 }
+
+/* DISCOVER CARDS */
 
 [data-theme="dark"] #discover .discover-card {
-    background: #14263d;
-    border-color: #263c55;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    background: #142b40;
+    border: 1px solid #29435c;
+    border-radius: 26px;
+
+    padding: 28px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+
+    transition: all 0.3s ease;
 }
 
-[data-theme="dark"] #discover .discover-card:hover {
-    border-color: #d9a441;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+/* CARD ICONS */
+
+[data-theme="dark"] #discover .discover-card > i {
+    background: transparent;
+    color: #e5ae45;
+
+    width: auto;
+    height: auto;
+
+    font-size: 38px;
+    margin-bottom: 18px;
 }
+
+/* CARD HEADINGS */
 
 [data-theme="dark"] #discover .discover-card h3 {
     color: #ffffff;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 9px;
 }
+
+/* CARD DESCRIPTIONS */
 
 [data-theme="dark"] #discover .discover-card p {
-    color: #aab6c5;
+    color: #b7c4d3;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
 }
+
+/* CARD BUTTONS */
 
 [data-theme="dark"] #discover .discover-card button {
-    background: #d9a441;
+    background: #e5ae45;
     color: #08203a;
+
+    border-radius: 12px;
+    padding: 10px 16px;
+
+    font-weight: 700;
+    border: none;
 }
 
-[data-theme="dark"] #discover .discover-card button:hover {
-    background: #f0c66f;
+/* HOVER EFFECT */
+
+[data-theme="dark"] #discover .discover-card:hover {
+    background: #19364f;
+    border-color: #e5ae45;
+    transform: translateY(-4px);
 }
 
-/* =====================================
-   MOBILE RESPONSIVENESS
-===================================== */
+/* MOBILE */
 
-@media (max-width: 360px) {
+@media (max-width: 480px) {
 
-    #discover {
-        padding-left: 12px;
-        padding-right: 12px;
+    [data-theme="dark"] #discover .discover-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
     }
 
-    #discover .discover-grid {
-        gap: 10px;
+    [data-theme="dark"] #discover .discover-card {
+        min-height: 185px;
+        padding: 25px 10px;
     }
 
-    #discover .discover-card {
-        padding: 15px 11px;
-    }
-
-    #discover .discover-card h3 {
-        font-size: 14px;
-    }
-
-    #discover .discover-card p {
-        font-size: 11px;
-    }
 }
-
-/* TABLET AND DESKTOP */
-
-@media (min-width: 700px) {
-
-    #discover .discover-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-   }
 /* Prevent content from hiding behind fixed header */
 
 body {
