@@ -2187,11 +2187,11 @@ body.dark .leader-term {
 ========================================= */
 
 body.dark .section-heading h2 {
-    color: #ffffff;
+    color: gold;
 }
 
 body.dark .section-heading p {
-    color: #b8c6d6;
+    color: white;
 }
 
 body.dark .section-heading > span {
