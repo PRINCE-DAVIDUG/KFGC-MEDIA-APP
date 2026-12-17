@@ -2271,3 +2271,228 @@ body.dark .leader-term {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================
+   KFGC DISCOVER SECTION
+   ELEGANT NAVY & GOLD DESIGN
+========================================= */
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 20px;
+}
+
+.section-heading h2 {
+    color: #08203a;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.section-heading p {
+    color: #667085;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.section-heading > span {
+    color: #b8862b;
+    background: #fff5df;
+    border: 1px solid #e7c77e;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* FEATURE GRID */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+/* FEATURE CARDS */
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(8, 32, 58, 0.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(8, 32, 58, 0.14);
+}
+
+/* FEATURE IMAGES */
+
+.feature-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+/* FEATURE INFORMATION */
+
+.feature-info {
+    padding: 17px 14px;
+    background: #ffffff;
+}
+
+.feature-info h3 {
+    color: #08203a;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.feature-info p {
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+    min-height: 60px;
+}
+
+/* FEATURE BUTTONS */
+
+.feature-info button {
+    width: 100%;
+    padding: 12px 10px;
+    background: #08203a;
+    color: #f4c46b;
+    border: 1px solid #d9a441;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.feature-info button:hover {
+    background: #d9a441;
+    color: #08203a;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+body.dark .section-heading h2 {
+    color: #ffffff;
+}
+
+body.dark .section-heading p {
+    color: #b8c6d6;
+}
+
+body.dark .section-heading > span {
+    background: #1a334c;
+    color: #f4c46b;
+    border-color: #a77b2c;
+}
+
+body.dark .feature-card {
+    background: #102a43;
+    border-color: #29445e;
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.3);
+}
+
+body.dark .feature-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+body.dark .feature-info {
+    background: #102a43;
+}
+
+body.dark .feature-info h3 {
+    color: #ffffff;
+}
+
+body.dark .feature-info p {
+    color: #c3cfdd;
+}
+
+body.dark .feature-info button {
+    background: #d9a441;
+    color: #08203a;
+    border-color: #f4c46b;
+}
+
+body.dark .feature-info button:hover {
+    background: #f4c46b;
+    color: #071f3d;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 500px) {
+
+    .section-heading h2 {
+        font-size: 20px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
+    }
+
+    .feature-grid {
+        gap: 12px;
+    }
+
+    .feature-card {
+        border-radius: 14px;
+    }
+
+    .feature-card img {
+        height: 120px;
+    }
+
+    .feature-info {
+        padding: 13px 10px;
+    }
+
+    .feature-info h3 {
+        font-size: 14px;
+    }
+
+    .feature-info p {
+        font-size: 11px;
+        min-height: 75px;
+    }
+
+    .feature-info button {
+        padding: 11px 6px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 350px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card img {
+        height: 170px;
+    }
+
+    .feature-info p {
+        min-height: auto;
+    }
+}
