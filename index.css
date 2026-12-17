@@ -1964,3 +1964,230 @@ body.dark .youth-about p {
         padding: 20px;
     }
 }
+/* =================================
+   YOUTH SECTION HEADINGS
+================================= */
+
+.youth-section-heading {
+    text-align: center;
+    margin: 35px 0 22px;
+}
+
+.youth-section-heading span {
+    color: #d9a441;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.youth-section-heading h2 {
+    color: #08203a;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.youth-section-heading p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   YOUTH ACTIVITIES
+================================= */
+
+.youth-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.youth-activity-card {
+    background: var(--card-bg, #fff);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(128,128,128,.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,.06);
+}
+
+.youth-activity-card img {
+    width: 100%;
+    height: 135px;
+    object-fit: cover;
+    display: block;
+}
+
+.youth-activity-info {
+    padding: 15px;
+}
+
+.youth-activity-info > i {
+    color: #d9a441;
+    font-size: 22px;
+}
+
+.youth-activity-info h3 {
+    color: #08203a;
+    font-size: 15px;
+    margin: 10px 0 7px;
+}
+
+.youth-activity-info p {
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =================================
+   YOUTH LEADERSHIP
+================================= */
+
+.youth-leader-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.youth-leader-card {
+    text-align: center;
+    padding: 22px 12px;
+    border-radius: 16px;
+    background: var(--card-bg, #fff);
+    border: 1px solid rgba(128,128,128,.15);
+    box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.leader-avatar {
+    width: 75px;
+    height: 75px;
+    margin: auto;
+    border-radius: 50%;
+    background: #08203a;
+    border: 3px solid #d9a441;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.leader-avatar i {
+    font-size: 30px;
+    color: #f4c46b;
+}
+
+.youth-leader-card h3 {
+    font-size: 14px;
+    color: #08203a;
+    margin: 13px 0 5px;
+}
+
+.youth-leader-card p {
+    font-size: 11px;
+    color: #888;
+    margin: 0;
+}
+
+
+/* =================================
+   YOUTH PHOTO GALLERY
+================================= */
+
+.youth-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.youth-gallery-grid img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform .3s ease;
+}
+
+.youth-gallery-grid img:active {
+    transform: scale(.97);
+}
+
+.youth-gallery-footer {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.youth-gallery-footer p {
+    font-size: 13px;
+    color: #777;
+}
+
+.youth-gallery-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 20px;
+    background: #08203a;
+    color: #f4c46b;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* =================================
+   YOUTH DARK THEME
+================================= */
+
+body.dark .youth-section-heading h2 {
+    color: #fff;
+}
+
+body.dark .youth-section-heading p {
+    color: #b8c6d6;
+}
+
+body.dark .youth-activity-card,
+body.dark .youth-leader-card {
+    background: #102a43;
+    border-color: #29445e;
+}
+
+body.dark .youth-activity-info h3,
+body.dark .youth-leader-card h3 {
+    color: #fff;
+}
+
+body.dark .youth-activity-info p,
+body.dark .youth-leader-card p {
+    color: #c3cfdd;
+}
+
+body.dark .youth-gallery-footer p {
+    color: #b8c6d6;
+}
+
+body.dark .youth-gallery-footer a {
+    background: #d9a441;
+    color: #08203a;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media(max-width: 350px) {
+
+    .youth-activity-grid,
+    .youth-leader-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .youth-gallery-grid img {
+        height: 125px;
+    }
+
+   }
