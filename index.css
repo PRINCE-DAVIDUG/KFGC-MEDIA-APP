@@ -2066,228 +2066,142 @@ body.dark .leader-term {
         grid-template-columns: 1fr;
     }
 }
-/* =========================================
-   KFGC DISCOVER SECTION
-   ELEGANT NAVY & GOLD DESIGN
-========================================= */
+/* =====================================
+   KFGC DISCOVER PAGE
+===================================== */
 
-/* SECTION HEADING */
+#discover {
+    padding: 25px 18px 40px;
+    color: var(--text-color, #172033);
+    transition: background 0.3s ease, color 0.3s ease;
+}
 
-.section-heading {
+#discover .page-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color:  #d9a441;
+}
+
+#discover .page-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d9a441;
+    margin-bottom: 22px;
+}
+
+/* SEARCH BOX */
+
+#discover .discover-search {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 12px;
-    margin: 30px 0 20px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--card-bg, #ffffff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    margin-bottom: 25px;
+    transition: 0.3s ease;
 }
 
-.section-heading h2 {
-    color: #08203a;
-    font-size: 23px;
-    font-weight: 800;
-    margin: 0 0 6px;
+#discover .discover-search i {
+    color: #d9a441;
+    font-size: 17px;
 }
 
-.section-heading p {
-    color: #667085;
-    font-size: 13px;
-    margin: 0;
-    line-height: 1.5;
+#discover .discover-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
 }
 
-.section-heading > span {
-    color: #b8862b;
-    background: #fff5df;
-    border: 1px solid #e7c77e;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    white-space: nowrap;
+#discover .discover-search input::placeholder {
+    color: var(--secondary-text, #999);
 }
 
-/* FEATURE GRID */
+/* DISCOVER GRID */
 
-.feature-grid {
+#discover .discover-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 17px;
+    gap: 15px;
 }
 
-/* FEATURE CARDS */
+/* DISCOVER CARDS */
 
-.feature-card {
-    background: #ffffff;
-    border: 1px solid #e5e9ef;
+#discover .discover-card {
+    background: #102a43;
+    border: 1px solid var(--border-color, #e8e8e8);
     border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(8, 32, 58, 0.08);
-    transition: transform .3s ease, box-shadow .3s ease;
+    padding: 20px 15px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                border 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
-.feature-card:hover {
+#discover .discover-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(8, 32, 58, 0.14);
+    border-color: #d9a441;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
 }
 
-/* FEATURE IMAGES */
+/* ICONS */
 
-.feature-card img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    display: block;
+#discover .discover-card > i {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(217,164,65,0.13);
+    color: #d9a441;
+    border-radius: 14px;
+    font-size: 22px;
+    margin-bottom: 15px;
 }
 
-/* FEATURE INFORMATION */
 
-.feature-info {
-    padding: 17px 14px;
-    background: #ffffff;
+.discover-card > i {
+    font-size: 27px;
+    color: #102a43;
+    margin-bottom: 12px;
 }
 
-.feature-info h3 {
-    color: #08203a;
+.discover-card h3 {
     font-size: 16px;
-    font-weight: 800;
-    margin: 0 0 9px;
+    margin: 8px 0;
+    color: #d9a441;
 }
 
-.feature-info p {
-    color: #667085;
+.discover-card p {
     font-size: 12px;
-    line-height: 1.7;
-    margin: 0 0 16px;
-    min-height: 60px;
-}
-
-/* FEATURE BUTTONS */
-
-.feature-info button {
-    width: 100%;
-    padding: 12px 10px;
-    background: #08203a;
-    color: #f4c46b;
-    border: 1px solid #d9a441;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all .3s ease;
-}
-
-.feature-info button:hover {
-    background: #d9a441;
-    color: #08203a;
-}
-
-/* =========================================
-   DARK THEME
-========================================= */
-
-body.dark .section-heading h2 {
-    color: gold;
-}
-
-body.dark .section-heading p {
+    line-height: 1.5;
+    opacity: .75;
+    min-height: 38px;
     color: white;
 }
 
-body.dark .section-heading > span {
-    background: #1a334c;
-    color: #f4c46b;
-    border-color: #a77b2c;
+.discover-card button {
+    width: 100%;
+    border: none;
+    background: #08203a;
+    color: white;
+    padding: 10px;
+    border-radius: 9px;
+    margin-top: 10px;
+    font-weight: 600;
 }
 
-body.dark .feature-card {
-    background: #102a43;
-    border-color: #29445e;
-    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.3);
-}
-
-body.dark .feature-card:hover {
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
-
-body.dark .feature-info {
-    background: #102a43;
-}
-
-body.dark .feature-info h3 {
-    color: #ffffff;
-}
-
-body.dark .feature-info p {
-    color: #c3cfdd;
-}
-
-body.dark .feature-info button {
-    background: #d9a441;
-    color: #08203a;
-    border-color: #f4c46b;
-}
-
-body.dark .feature-info button:hover {
-    background: #f4c46b;
-    color: #071f3d;
-}
-
-/* =========================================
-   MOBILE RESPONSIVENESS
-========================================= */
-
-@media (max-width: 500px) {
-
-    .section-heading h2 {
-        font-size: 20px;
-    }
-
-    .section-heading p {
-        font-size: 11px;
-    }
-
-    .feature-grid {
-        gap: 12px;
-    }
-
-    .feature-card {
-        border-radius: 14px;
-    }
-
-    .feature-card img {
-        height: 120px;
-    }
-
-    .feature-info {
-        padding: 13px 10px;
-    }
-
-    .feature-info h3 {
-        font-size: 14px;
-    }
-
-    .feature-info p {
-        font-size: 11px;
-        min-height: 75px;
-    }
-
-    .feature-info button {
-        padding: 11px 6px;
-        font-size: 11px;
-    }
-}
-
-@media (max-width: 350px) {
-    .feature-grid {
+@media(max-width:350px) {
+    .discover-grid {
         grid-template-columns: 1fr;
-    }
-
-    .feature-card img {
-        height: 170px;
-    }
-
-    .feature-info p {
-        min-height: auto;
     }
 }
